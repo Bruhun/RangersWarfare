@@ -1,4 +1,4 @@
-package com.example.examplemod;
+package net.Bruhun.rangerswarfare;
 
 import java.util.List;
 import java.util.Set;
