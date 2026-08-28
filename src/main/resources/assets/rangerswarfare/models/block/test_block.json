@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/cube_all",
+  "textures": {
+    "layer0": "rangerswarfare:item/test_block"
+  }
+}
