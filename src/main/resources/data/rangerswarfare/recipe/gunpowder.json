@@ -2,13 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "count": 2,
-      "item": "rangerswarfare:sulphur"
-    },
-    {
-      "item": "minecraft:charcoal"
-    }
+    {"item": "rangerswarfare:sulphur"},
+    {"item": "rangerswarfare:sulphur"},
+    {"item": "minecraft:charcoal"}
   ],
   "result": {
     "count": 3,
