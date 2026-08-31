@@ -21,7 +21,9 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.rangerswarfare.traps"))
                                 .displayItems((itemDisplayParameters, output) -> {
                                 output.accept(ModItems.TESTAMENT);
+                                output.accept(ModItems.SULPHUR);
                                 output.accept(ModItems.TEST_BLOCK_ITEM);
+                                output.accept(ModItems.SULPHUR_ORE_ITEM);
                                 }).build());
 
     public static void register(IEventBus eventBus) {

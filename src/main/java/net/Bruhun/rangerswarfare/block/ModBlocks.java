@@ -20,6 +20,13 @@ public class ModBlocks {
                             .strength(4.0F)
                             .sound(SoundType.CHAIN)));
 
+    public static final DeferredBlock<Block> SULPHUR_ORE =
+            registerBlock("sulphur_ore",
+                    () -> new Block(BlockBehaviour.Properties.of()
+                            .requiresCorrectToolForDrops()
+                            .strength(5.0F)
+                            .sound(SoundType.STONE)));
+
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name,block);
         return toReturn;

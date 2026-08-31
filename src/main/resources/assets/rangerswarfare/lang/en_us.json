@@ -1,10 +1,11 @@
 {
   "itemGroup.rangerswarfare": "Rangers Warfare",
   "item.rangerswarfare.testament": "Testament",
+  "item.rangerswarfare.sulphur": "Sulphur",
 
 
   "block.rangerswarfare.test_block": "Test Block (Airvent)",
-
+  "block.rangerswarfare.sulphur_ore": "Sulphur Ore",
 
   "creativetab.rangerswarfare.traps": "Rangers Warfare - Traps"
 }
