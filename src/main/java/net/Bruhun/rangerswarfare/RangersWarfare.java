@@ -1,5 +1,7 @@
 package net.Bruhun.rangerswarfare;
 
+import net.Bruhun.rangerswarfare.item.ModCreativeModeTabs;
+import net.minecraft.world.item.CreativeModeTab;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -35,6 +37,9 @@ public class RangersWarfare {
         // Note that this is necessary if and only if we want *this* class (RangersWarfare) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
+
+        ModCreativeModeTabs.register(modEventBus);
+
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
 
