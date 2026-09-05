@@ -57,6 +57,10 @@ public class Config {
                     .comment("Bolt maximum range, this value is flat.")
                     .defineInRange("handCrossbowBoltRange", 28.0D, 5.0D, 100.0D);
 
+    public static final ModConfigSpec.DoubleValue HAND_CROSSBOW_DRAW_SLOWDOWN =
+            BUILDER
+                    .comment("Slowdown while drawing the hand crossbow, vanilla = 0.2, 1.0 = no slowdown")
+                    .defineInRange("handCrossbowDrawSlowdown", 0.6D, 0.2D, 1.0D);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 

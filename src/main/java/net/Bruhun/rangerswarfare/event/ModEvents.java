@@ -1,0 +1,26 @@
+package net.Bruhun.rangerswarfare.event;
+
+import net.Bruhun.rangerswarfare.RangersWarfare;
+import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltEntity;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+
+@EventBusSubscriber(modid = RangersWarfare.MODID, bus = EventBusSubscriber.Bus.GAME)
+public class ModEvents {
+
+    @SubscribeEvent
+    // for HandCrossbow's custom bolt disappearance particle spawning logic
+    public static void onEntityLeaveLevel(EntityLeaveLevelEvent event) {
+
+        if (event.getEntity() instanceof HandCrossbowBoltEntity bolt) {
+
+            if (event.getLevel() instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(ParticleTypes.SMOKE,
+                        bolt.getX(), bolt.getY(), bolt.getZ(), 10, 0.25, 0.25, 0.25, 0.05);
+            }
+        }
+    }
+}
