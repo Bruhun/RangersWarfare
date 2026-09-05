@@ -1,7 +1,10 @@
 package net.Bruhun.rangerswarfare.item;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
+import net.Bruhun.rangerswarfare.item.custom.HandCrossbowItem;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.ChargedProjectiles;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -30,6 +33,13 @@ public class ModItems {
                             ModBlocks.SULPHUR_ORE.get(),
                             new Item.Properties()
                     ));
+
+    public static final DeferredItem<HandCrossbowItem> HAND_CROSSBOW =
+            ITEMS.register("hand_crossbow",
+                    () -> new HandCrossbowItem(new Item.Properties()
+                            .stacksTo(1)
+                            .durability(300)
+                            .component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

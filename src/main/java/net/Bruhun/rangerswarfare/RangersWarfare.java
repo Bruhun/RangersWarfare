@@ -1,12 +1,21 @@
 package net.Bruhun.rangerswarfare;
 
+import net.Bruhun.rangerswarfare.entity.ModEntities;
 import net.Bruhun.rangerswarfare.item.ModCreativeModeTabs;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.Items;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import net.Bruhun.rangerswarfare.block.ModBlocks;
+import net.Bruhun.rangerswarfare.entity.ModEntities;
+import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltRenderer;
 import net.Bruhun.rangerswarfare.item.ModItems;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -42,6 +51,7 @@ public class RangersWarfare {
 
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
+        ModEntities.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
@@ -79,6 +89,25 @@ public class RangersWarfare {
             // Some client setup code
             LOGGER.info("HELLO FROM CLIENT SETUP");
             LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+
+            ItemProperties.register(ModItems.HAND_CROSSBOW.get(), ResourceLocation.withDefaultNamespace("pull"),
+                    (stack, level, entity, seed) -> entity == null ? 0.0F
+                            : CrossbowItem.isCharged(stack) ? 0.0F
+                            : (float) (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks())
+                                    / (float) Config.HAND_CROSSBOW_DRAW_TICKS.get());
+
+            ItemProperties.register(ModItems.HAND_CROSSBOW.get(), ResourceLocation.withDefaultNamespace("pulling"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem()
+                            && entity.getUseItem() == stack ? 1.0F : 0.0F);
+
+            ItemProperties.register(ModItems.HAND_CROSSBOW.get(), ResourceLocation.withDefaultNamespace("charged"),
+                    (stack, level, entity, seed) -> entity != null && CrossbowItem.isCharged(stack) ? 1.0F : 0.0F);
+
+            ItemProperties.register(ModItems.HAND_CROSSBOW.get(), ResourceLocation.withDefaultNamespace("firework"),
+                    (stack, level, entity, seed) -> entity != null && CrossbowItem.isCharged(stack)
+                            && stack.get(DataComponents.CHARGED_PROJECTILES).contains(Items.FIREWORK_ROCKET) ? 1.0F : 0.0F);
+
+            EntityRenderers.register(ModEntities.HAND_CROSSBOW_BOLT.get(), HandCrossbowBoltRenderer::new);
         }
     }
 }
