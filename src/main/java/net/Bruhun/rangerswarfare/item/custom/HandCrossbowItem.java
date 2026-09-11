@@ -2,6 +2,8 @@ package net.Bruhun.rangerswarfare.item.custom;
 
 import net.Bruhun.rangerswarfare.Config;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltEntity;
+import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowEntity;
+import net.Bruhun.rangerswarfare.item.ModItems;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
@@ -55,6 +57,9 @@ public class HandCrossbowItem extends CrossbowItem {
                                           ItemStack projectile, boolean isCrit) {
         if (projectile.is(Items.FIREWORK_ROCKET)) {
             return super.createProjectile(level, shooter, weapon, projectile, isCrit);
+        }
+        if (projectile.is(ModItems.TESTAMENT)) {
+            return new TestamentArrowEntity(level, shooter, projectile.copyWithCount(1), weapon);
         }
         HandCrossbowBoltEntity bolt = new HandCrossbowBoltEntity(level, shooter, projectile, weapon);
         bolt.setSoundEvent(SoundEvents.CROSSBOW_HIT);

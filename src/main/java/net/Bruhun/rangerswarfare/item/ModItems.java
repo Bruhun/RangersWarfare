@@ -2,6 +2,7 @@ package net.Bruhun.rangerswarfare.item;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
 import net.Bruhun.rangerswarfare.item.custom.HandCrossbowItem;
+import net.Bruhun.rangerswarfare.item.custom.TestamentItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ChargedProjectiles;
@@ -15,7 +16,7 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(RangersWarfare.MODID);
 
     public static final DeferredItem<Item> TESTAMENT = ITEMS.register("testament",
-            () -> new Item(new Item.Properties()));
+            () -> new TestamentItem(new Item.Properties()));
 
     public static final DeferredItem<Item> SULPHUR = ITEMS.register("sulphur",
             () -> new Item(new Item.Properties()));

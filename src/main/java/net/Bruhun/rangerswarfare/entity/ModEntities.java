@@ -2,6 +2,7 @@ package net.Bruhun.rangerswarfare.entity;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltEntity;
+import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -20,6 +21,14 @@ public class ModEntities {
                             .clientTrackingRange(4)
                             .updateInterval(20)
                             .build("hand_crossbow_bolt"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TestamentArrowEntity>> TESTAMENT_ARROW =
+            ENTITIES.register("testament_arrow",
+                    () -> EntityType.Builder.<TestamentArrowEntity>of(TestamentArrowEntity::new, MobCategory.MISC)
+                            .sized(0.5F, 0.5F)
+                            .clientTrackingRange(4)
+                            .updateInterval(20)
+                            .build("testament_arrow"));
 
     public static void register(IEventBus eventBus) {
         ENTITIES.register(eventBus);

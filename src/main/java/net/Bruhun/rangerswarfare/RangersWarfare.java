@@ -1,6 +1,7 @@
 package net.Bruhun.rangerswarfare;
 
 import net.Bruhun.rangerswarfare.entity.ModEntities;
+import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowRenderer;
 import net.Bruhun.rangerswarfare.item.ModCreativeModeTabs;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
@@ -15,6 +16,7 @@ import net.Bruhun.rangerswarfare.block.ModBlocks;
 import net.Bruhun.rangerswarfare.entity.ModEntities;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltRenderer;
 import net.Bruhun.rangerswarfare.item.ModItems;
+import net.Bruhun.rangerswarfare.item.ModRecipes;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
@@ -51,6 +53,7 @@ public class RangersWarfare {
 
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
+        ModRecipes.register(modEventBus);
         ModEntities.register(modEventBus);
 
         // Register the item to a creative tab
@@ -106,6 +109,9 @@ public class RangersWarfare {
             ItemProperties.register(ModItems.HAND_CROSSBOW.get(), ResourceLocation.withDefaultNamespace("firework"),
                     (stack, level, entity, seed) -> entity != null && CrossbowItem.isCharged(stack)
                             && stack.get(DataComponents.CHARGED_PROJECTILES).contains(Items.FIREWORK_ROCKET) ? 1.0F : 0.0F);
+
+
+            EntityRenderers.register(ModEntities.TESTAMENT_ARROW.get(), TestamentArrowRenderer::new);
 
             EntityRenderers.register(ModEntities.HAND_CROSSBOW_BOLT.get(), HandCrossbowBoltRenderer::new);
         }

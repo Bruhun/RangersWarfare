@@ -62,6 +62,16 @@ public class Config {
                     .comment("Slowdown while drawing the hand crossbow, vanilla = 0.2, 1.0 = no slowdown")
                     .defineInRange("handCrossbowDrawSlowdown", 0.6D, 0.2D, 1.0D);
 
+    public static final ModConfigSpec.DoubleValue TESTAMENT_EXPLOSION_RADIUS =
+            BUILDER
+                    .comment("Arrow testament's explosion radius, default = 3.0")
+                    .defineInRange("testamentExplosionRadius", 3.0D, 0.2D, 10.0D);
+
+    public static final ModConfigSpec.DoubleValue TESTAMENT_EXPLOSION_DAMAGE =
+            BUILDER
+                    .comment("Testament arrow explosion damage dealt to entities. default = 3.0")
+                                    .defineInRange("testamentExplosionDamage", 3.0D, 0.0D, 100.0D);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {
