@@ -80,12 +80,12 @@ public class Config {
     public static final ModConfigSpec.DoubleValue FLAME_TRAP_BURN_DURATION =
             BUILDER
                     .comment("Flame traps' duration while active. default = 8.0 seconds")
-                    .defineInRange("flameTrapDuration", 8.0D, 0.0D, 60.0D);
+                    .defineInRange("flameTrapDuration", 8.0D, 0.0D, 30.0D);
 
     public static final ModConfigSpec.DoubleValue FLAME_TRAP_BURN_DISTANCE =
             BUILDER
-                    .comment("Flame traps damage distance while active. default = 5.0")
-                    .defineInRange("flameTrapBurnDistance", 5.0D, 1.0D, 30.0D);
+                    .comment("Flame traps damage distance while active. default = 3.0")
+                    .defineInRange("flameTrapBurnDistance", 3.0D, 1.0D, 15.0D);
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

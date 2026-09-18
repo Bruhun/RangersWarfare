@@ -23,9 +23,13 @@ public class FlameTrapItem extends Item {
 
             flameTrap.setPos(placePos.getX() + 0.5D, placePos.getY(), placePos.getZ() + 0.5D);
 
+            Player player = context.getPlayer();
+            if (player != null) {
+                flameTrap.setOwner(player.getUUID());
+            }
+
             context.getLevel().addFreshEntity(flameTrap);
 
-            Player player = context.getPlayer();
             if (player == null || !player.getAbilities().instabuild) {
                 context.getItemInHand().shrink(1);
             }
