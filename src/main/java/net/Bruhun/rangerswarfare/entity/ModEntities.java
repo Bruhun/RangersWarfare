@@ -1,6 +1,7 @@
 package net.Bruhun.rangerswarfare.entity;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
+import net.Bruhun.rangerswarfare.entity.custom.FlameTrapEntity;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltEntity;
 import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowEntity;
 import net.minecraft.core.registries.Registries;
@@ -30,13 +31,13 @@ public class ModEntities {
                             .updateInterval(20)
                             .build("testament_arrow"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<FireTrapEntity>> FIRE_TRAP =
-            ENTITIES.register("fire_trap",
-                    () -> EntityType.Builder.<FireTrapEntity>of(FireTrapEntity::new, MobCategory.MISC)
-                            .sized(0.5F, 0.5F)
+    public static final DeferredHolder<EntityType<?>, EntityType<FlameTrapEntity>> FLAME_TRAP =
+            ENTITIES.register("flame_trap",
+                    () -> EntityType.Builder.<FlameTrapEntity>of(FlameTrapEntity::new, MobCategory.MISC)
+                            .sized(1.0F, 1.0F)
                             .clientTrackingRange(4)
                             .updateInterval(20)
-                            .build("fire_trap"));
+                            .build("flame_trap"));
 
     public static void register(IEventBus eventBus) {
         ENTITIES.register(eventBus);

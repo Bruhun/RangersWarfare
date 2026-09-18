@@ -1,6 +1,7 @@
 package net.Bruhun.rangerswarfare.item;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
+import net.Bruhun.rangerswarfare.item.custom.FlameTrapItem;
 import net.Bruhun.rangerswarfare.item.custom.HandCrossbowItem;
 import net.Bruhun.rangerswarfare.item.custom.TestamentItem;
 import net.minecraft.core.component.DataComponents;
@@ -20,6 +21,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> SULPHUR = ITEMS.register("sulphur",
             () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> FLAME_TRAP = ITEMS.register("flame_trap",
+            () -> new FlameTrapItem(new Item.Properties()));
 
     public static final DeferredItem<BlockItem> TEST_BLOCK_ITEM =
             ITEMS.register("test_block",
@@ -41,6 +45,8 @@ public class ModItems {
                             .stacksTo(1)
                             .durability(300)
                             .component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)));
+
+
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

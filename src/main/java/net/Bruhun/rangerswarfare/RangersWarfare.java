@@ -12,11 +12,13 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import net.Bruhun.rangerswarfare.block.ModBlocks;
+import net.Bruhun.rangerswarfare.entity.custom.FlameTrapModel;
 import net.Bruhun.rangerswarfare.entity.custom.FlameTrapRenderer;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltRenderer;
 import net.Bruhun.rangerswarfare.item.ModItems;
 import net.Bruhun.rangerswarfare.item.ModRecipes;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -114,7 +116,12 @@ public class RangersWarfare {
 
             EntityRenderers.register(ModEntities.HAND_CROSSBOW_BOLT.get(), HandCrossbowBoltRenderer::new);
 
-            EntityRenderers.register(ModEntities.FIRE_TRAP.get(), FlameTrapRenderer::new);
+            EntityRenderers.register(ModEntities.FLAME_TRAP.get(), FlameTrapRenderer::new);
+        }
+
+        @SubscribeEvent
+        static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            event.registerLayerDefinition(FlameTrapModel.LAYER_LOCATION, FlameTrapModel::createBodyLayer);
         }
     }
 }

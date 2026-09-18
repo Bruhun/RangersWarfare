@@ -3,7 +3,6 @@ package net.Bruhun.rangerswarfare.entity.custom;
 import java.util.List;
 
 import net.Bruhun.rangerswarfare.Config;
-import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -28,6 +27,7 @@ public class FlameTrapEntity extends Entity {
 
     @Override
     protected void addAdditionalSaveData(CompoundTag compound) {
+
     }
 
     @Override
@@ -49,10 +49,17 @@ public class FlameTrapEntity extends Entity {
         List<Mob> mobsInRange = findMobsInRange(Config.FLAME_TRAP_BURN_DISTANCE.get());
         if (!mobsInRange.isEmpty()) {
             ServerLevel level = (ServerLevel) this.level();
+
             level.sendParticles(ParticleTypes.FLAME,
                     this.getX(),this.getY(),this.getZ(),
-                    10, 5,5,5,5);
-            mobsInRange.forEach(mob -> {mob.hurt(level().damageSources().onFire(), Config.FLAME_TRAP_BURN_DAMAGE.get());});
+                    10, 0.5, 0.5, 0.5, 0.05);
+
+            mobsInRange.forEach(mob -> {
+                mob.hurt(level().damageSources().onFire(), Config.FLAME_TRAP_BURN_DAMAGE.get().floatValue());
+                mob.setRemainingFireTicks(Config.FLAME_TRAP_BURN_DURATION.get().intValue() * 20);
+            });
+
+            this.discard(); // this will have to change. discard > drop depleted trap or else.
         }
     }
 

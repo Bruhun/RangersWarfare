@@ -25,6 +25,7 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.TEST_BLOCK_ITEM);
                                 output.accept(ModItems.SULPHUR_ORE_ITEM);
                                 output.accept(ModItems.HAND_CROSSBOW);
+                                output.accept(ModItems.FLAME_TRAP);
                                 }).build());
 
     public static void register(IEventBus eventBus) {
