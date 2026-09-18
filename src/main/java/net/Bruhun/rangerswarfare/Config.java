@@ -72,6 +72,25 @@ public class Config {
                     .comment("Testament arrow explosion damage dealt to entities. default = 3.0")
                                     .defineInRange("testamentExplosionDamage", 3.0D, 0.0D, 100.0D);
 
+    public static final ModConfigSpec.DoubleValue FIRE_TRAP_DETECTION_RADIUS =
+            BUILDER
+                    .comment("Radius in blocks around the fire trap in which mobs are detected.")
+                    .defineInRange("fireTrapDetectionRadius", 4.0D, 0.5D, 32.0D);
+
+    public static final ModConfigSpec.DoubleValue FLAME_TRAP_BURN_DAMAGE =
+            BUILDER
+                    .comment("Flame trap damage to entities. default = 4.0")
+                    .defineInRange("flameTrapDamage", 4.0D, 0.0D, 50.0D);
+
+    public static final ModConfigSpec.DoubleValue FLAME_TRAP_BURN_DURATION =
+            BUILDER
+                    .comment("Flame traps' duration while active. default = 8.0")
+                    .defineInRange("flameTrapDuration", 8.0D, 0.0D, 60.0D);
+
+    public static final ModConfigSpec.DoubleValue FLAME_TRAP_BURN_DISTANCE =
+            BUILDER
+                    .comment("Flame traps damage distance while active. default = 5.0")
+                    .defineInRange("flameTrapBurnDistance", 5.0D, 1.0D, 30.0D);
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

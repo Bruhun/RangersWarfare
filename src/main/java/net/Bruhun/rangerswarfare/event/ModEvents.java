@@ -41,7 +41,7 @@ public class ModEvents {
         }
         contents.forEachEffect(instance -> event.getEntity().addEffect(new MobEffectInstance(
                 instance.getEffect(),
-                Math.max(instance.mapDuration(d -> d / 8), 1),
+                Math.max(instance.mapDuration(d -> d / 8), 1), // Tipped arrows last 1/8 of potions duration.
                 instance.getAmplifier(),
                 instance.isAmbient(),
                 instance.isVisible())));

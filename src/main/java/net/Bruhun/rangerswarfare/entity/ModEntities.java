@@ -30,6 +30,14 @@ public class ModEntities {
                             .updateInterval(20)
                             .build("testament_arrow"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<FireTrapEntity>> FIRE_TRAP =
+            ENTITIES.register("fire_trap",
+                    () -> EntityType.Builder.<FireTrapEntity>of(FireTrapEntity::new, MobCategory.MISC)
+                            .sized(0.5F, 0.5F)
+                            .clientTrackingRange(4)
+                            .updateInterval(20)
+                            .build("fire_trap"));
+
     public static void register(IEventBus eventBus) {
         ENTITIES.register(eventBus);
     }

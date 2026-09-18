@@ -55,10 +55,7 @@ public class TestamentArrowEntity extends Arrow {
             ExplosionDamageCalculator() {
                 @Override
                 public float getEntityDamageAmount(Explosion explosion, Entity entity) {
-
-
                     return Config.TESTAMENT_EXPLOSION_DAMAGE.get().floatValue();
-
                 }
     };
 

@@ -6,14 +6,13 @@ import net.Bruhun.rangerswarfare.item.ModCreativeModeTabs;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Items;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import net.Bruhun.rangerswarfare.block.ModBlocks;
-import net.Bruhun.rangerswarfare.entity.ModEntities;
+import net.Bruhun.rangerswarfare.entity.custom.FlameTrapRenderer;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltRenderer;
 import net.Bruhun.rangerswarfare.item.ModItems;
 import net.Bruhun.rangerswarfare.item.ModRecipes;
@@ -114,6 +113,8 @@ public class RangersWarfare {
             EntityRenderers.register(ModEntities.TESTAMENT_ARROW.get(), TestamentArrowRenderer::new);
 
             EntityRenderers.register(ModEntities.HAND_CROSSBOW_BOLT.get(), HandCrossbowBoltRenderer::new);
+
+            EntityRenderers.register(ModEntities.FIRE_TRAP.get(), FlameTrapRenderer::new);
         }
     }
 }
