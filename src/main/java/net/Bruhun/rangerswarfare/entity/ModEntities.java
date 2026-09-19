@@ -1,6 +1,7 @@
 package net.Bruhun.rangerswarfare.entity;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
+import net.Bruhun.rangerswarfare.entity.custom.CatapultEntity;
 import net.Bruhun.rangerswarfare.entity.custom.FlameTrapEntity;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltEntity;
 import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowEntity;
@@ -38,6 +39,14 @@ public class ModEntities {
                             .clientTrackingRange(4)
                             .updateInterval(20)
                             .build("flame_trap"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CatapultEntity>> CATAPULT =
+            ENTITIES.register("catapult",
+                    () -> EntityType.Builder.<CatapultEntity>of(CatapultEntity::new, MobCategory.MISC)
+                            .sized(1.0F, 0.5F)
+                            .clientTrackingRange(4)
+                            .updateInterval(20)
+                            .build("catapult"));
 
     public static void register(IEventBus eventBus) {
         ENTITIES.register(eventBus);

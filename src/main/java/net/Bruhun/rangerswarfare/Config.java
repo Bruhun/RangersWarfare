@@ -86,6 +86,32 @@ public class Config {
             BUILDER
                     .comment("Flame traps damage distance while active. default = 3.0")
                     .defineInRange("flameTrapBurnDistance", 3.0D, 1.0D, 15.0D);
+
+    public static final ModConfigSpec.DoubleValue CATAPULT_FORCE =
+            BUILDER
+                    .comment("Catapult launch force (velocity in blocks per tick). default = 2.0")
+                    .defineInRange("catapultForce", 2.0D, 0.5D, 5.0D);
+
+    public static final ModConfigSpec.DoubleValue CATAPULT_LAUNCH_ANGLE =
+            BUILDER
+                    .comment("Catapult launch angle (pitch) in degrees. default = 45")
+                    .defineInRange("catapultLaunchAngle", 45.0D, 5.0D, 90.0D);
+
+    public static final ModConfigSpec.DoubleValue CATAPULT_CHARGE_SECONDS =
+            BUILDER
+                    .comment("Catapult charge time in seconds before throwing. default = 2.0")
+                    .defineInRange("catapultChargeSeconds", 2.0D, 0.0D, 10.0D);
+
+    public static final ModConfigSpec.IntValue FLAME_TRAP_MAX_USES =
+            BUILDER
+                    .comment("Flame trap activations before it breaks and turns into a broken block. 0 = never breaks. default = 10")
+                    .defineInRange("flameTrapMaxUses", 10, 0, 1000);
+
+    public static final ModConfigSpec.IntValue CATAPULT_MAX_USES =
+            BUILDER
+                    .comment("Catapult throws before it breaks and turns into a broken block. 0 = never breaks. default = 10")
+                    .defineInRange("catapultMaxUses", 10, 0, 1000);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

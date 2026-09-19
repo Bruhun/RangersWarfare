@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "trap_type=flame": {
+      "model": "rangerswarfare:block/broken_trap"
+    },
+    "trap_type=catapult": {
+      "model": "rangerswarfare:block/broken_trap"
+    }
+  }
+}

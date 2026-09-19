@@ -1,8 +1,10 @@
-package net.Bruhun.rangerswarfare.entity.custom;
+package net.Bruhun.rangerswarfare.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.Bruhun.rangerswarfare.RangersWarfare;
+import net.Bruhun.rangerswarfare.client.model.FlameTrapModel;
+import net.Bruhun.rangerswarfare.entity.custom.FlameTrapEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;

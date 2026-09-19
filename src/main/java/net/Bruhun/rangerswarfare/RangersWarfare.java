@@ -1,7 +1,7 @@
 package net.Bruhun.rangerswarfare;
 
 import net.Bruhun.rangerswarfare.entity.ModEntities;
-import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowRenderer;
+import net.Bruhun.rangerswarfare.client.renderer.entity.TestamentArrowRenderer;
 import net.Bruhun.rangerswarfare.item.ModCreativeModeTabs;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
@@ -12,13 +12,19 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import net.Bruhun.rangerswarfare.block.ModBlocks;
-import net.Bruhun.rangerswarfare.entity.custom.FlameTrapModel;
-import net.Bruhun.rangerswarfare.entity.custom.FlameTrapRenderer;
-import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltRenderer;
+import net.Bruhun.rangerswarfare.client.model.CatapultModel;
+import net.Bruhun.rangerswarfare.client.model.FlameTrapModel;
+import net.Bruhun.rangerswarfare.client.renderer.entity.CatapultRenderer;
+import net.Bruhun.rangerswarfare.client.renderer.entity.FlameTrapRenderer;
+import net.Bruhun.rangerswarfare.client.renderer.entity.HandCrossbowBoltRenderer;
 import net.Bruhun.rangerswarfare.item.ModItems;
 import net.Bruhun.rangerswarfare.item.ModRecipes;
+import net.Bruhun.rangerswarfare.menu.ModMenuTypes;
+import net.Bruhun.rangerswarfare.network.TrapSettingPayload;
+import net.Bruhun.rangerswarfare.client.screen.TrapConfigScreen;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -33,6 +39,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -56,6 +63,10 @@ public class RangersWarfare {
         ModItems.register(modEventBus);
         ModRecipes.register(modEventBus);
         ModEntities.register(modEventBus);
+        ModMenuTypes.register(modEventBus);
+
+        new PayloadRegistrar("1")
+                .playToServer(TrapSettingPayload.TYPE, TrapSettingPayload.STREAM_CODEC, TrapSettingPayload::handle);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
@@ -117,11 +128,19 @@ public class RangersWarfare {
             EntityRenderers.register(ModEntities.HAND_CROSSBOW_BOLT.get(), HandCrossbowBoltRenderer::new);
 
             EntityRenderers.register(ModEntities.FLAME_TRAP.get(), FlameTrapRenderer::new);
+
+            EntityRenderers.register(ModEntities.CATAPULT.get(), CatapultRenderer::new);
+        }
+
+        @SubscribeEvent
+        static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+            event.register(ModMenuTypes.TRAP_CONFIG.get(), TrapConfigScreen::new);
         }
 
         @SubscribeEvent
         static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
             event.registerLayerDefinition(FlameTrapModel.LAYER_LOCATION, FlameTrapModel::createBodyLayer);
+            event.registerLayerDefinition(CatapultModel.LAYER_LOCATION, CatapultModel::createBodyLayer);
         }
     }
 }

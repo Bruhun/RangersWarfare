@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rangerswarfare:flame_trap",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "rangerswarfare:broken_trap",
+              "properties": {
+                "trap_type": "flame"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "rangerswarfare:catapult",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "rangerswarfare:broken_trap",
+              "properties": {
+                "trap_type": "catapult"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

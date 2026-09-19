@@ -27,6 +27,12 @@ public class ModBlocks {
                             .strength(5.0F)
                             .sound(SoundType.STONE)));
 
+    public static final DeferredBlock<BrokenTrapBlock> BROKEN_TRAP =
+            registerBlock("broken_trap",
+                    () -> new BrokenTrapBlock(BlockBehaviour.Properties.of()
+                            .strength(2.0F)
+                            .sound(SoundType.METAL)));
+
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name,block);
         return toReturn;

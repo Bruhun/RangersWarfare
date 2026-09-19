@@ -1,6 +1,7 @@
-package net.Bruhun.rangerswarfare.entity.custom;
+package net.Bruhun.rangerswarfare.client.renderer.entity;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
+import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowEntity;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.TippableArrowRenderer;

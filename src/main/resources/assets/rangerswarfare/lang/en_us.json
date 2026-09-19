@@ -4,12 +4,25 @@
   "item.rangerswarfare.sulphur": "Sulphur",
   "item.rangerswarfare.hand_crossbow": "Hand Crossbow",
   "item.rangerswarfare.flame_trap": "Flame Trap",
+  "item.rangerswarfare.catapult": "Catapult",
+  "item.rangerswarfare.trap_tools": "Trap Tools",
 
   "entity.rangerswarfare.testament_arrow": "Testament Arrow Entity",
   "entity.rangerswarfare.flame_trap": "Flame Trap Entity",
+  "entity.rangerswarfare.catapult": "Catapult Entity",
 
   "block.rangerswarfare.test_block": "Test Block (Airvent)",
   "block.rangerswarfare.sulphur_ore": "Sulphur Ore",
+  "block.rangerswarfare.broken_trap": "Broken Trap",
 
-  "creativetab.rangerswarfare.traps": "Rangers Warfare - Traps"
+  "creativetab.rangerswarfare.traps": "Rangers Warfare - Traps",
+
+  "gui.rangerswarfare.trap_config": "Trap Configuration",
+  "setting.rangerswarfare.damage": "Damage",
+  "setting.rangerswarfare.duration": "Duration",
+  "setting.rangerswarfare.distance": "Distance",
+  "setting.rangerswarfare.height": "Height",
+  "setting.rangerswarfare.maxUses": "Max Uses",
+  "setting.rangerswarfare.force": "Force",
+  "setting.rangerswarfare.launchAngle": "Launch Angle"
 }
