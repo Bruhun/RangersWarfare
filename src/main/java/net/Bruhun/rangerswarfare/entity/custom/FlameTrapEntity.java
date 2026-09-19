@@ -94,10 +94,13 @@ public class FlameTrapEntity extends AbstractTrapEntity {
             if (this.tickCount % 10 == 0) {
                 burnTargetsInRange();
             }
-        } else if (!findTargetsInRange(getDistance()).isEmpty()) {
-            this.activeTicksRemaining = Math.max((int) (getDuration() * 20), 1);
-            burnTargetsInRange();
-            this.consumeUse();
+        } else if (this.tickCount % 10 == 0) {
+            List<LivingEntity> targets = findTargetsInRange(getDistance());
+            if (!targets.isEmpty()) {
+                this.activeTicksRemaining = Math.max((int) (getDuration() * 20), 1);
+                burnTargets(targets);
+                this.consumeUse();
+            }
         }
     }
 
@@ -111,7 +114,11 @@ public class FlameTrapEntity extends AbstractTrapEntity {
     }
 
     private void burnTargetsInRange() {
-        findTargetsInRange(getDistance()).forEach(target -> {
+        burnTargets(findTargetsInRange(getDistance()));
+    }
+
+    private void burnTargets(List<LivingEntity> targets) {
+        targets.forEach(target -> {
             target.hurt(this.level().damageSources().onFire(), (float) getDamage());
             target.setRemainingFireTicks((int) (getDuration() * 20));
         });

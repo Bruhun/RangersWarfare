@@ -138,6 +138,9 @@ public class CatapultEntity extends AbstractTrapEntity {
         if (this.throwCooldown > 0) {
             this.throwCooldown--;
         }
+        if (this.chargeTicks == 0 && this.tickCount % 5 != 0) {
+            return;
+        }
 
         List<LivingEntity> targets = findTargets(new AABB(this.blockPosition()).inflate(1.0));
         if (targets.isEmpty()) {
