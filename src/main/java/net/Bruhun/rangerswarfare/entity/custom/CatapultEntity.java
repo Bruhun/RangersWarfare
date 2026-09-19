@@ -15,7 +15,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -142,7 +141,7 @@ public class CatapultEntity extends AbstractTrapEntity {
             return;
         }
 
-        List<LivingEntity> targets = findTargets(new AABB(this.blockPosition()).inflate(1.0));
+        List<LivingEntity> targets = findTargets(this.getBoundingBox());
         if (targets.isEmpty()) {
             if (this.chargeTicks > 0) {
                 this.chargeTicks = 0;

@@ -43,7 +43,8 @@ public class CatapultRenderer extends EntityRenderer<CatapultEntity> {
         int padColor = entity.getCharge() > 0 ? redToGreen(progress) : WHITE;
 
         this.model.renderBase(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, WHITE);
-        this.model.renderChargePad(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, padColor);
+        this.model.renderChargePad(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, WHITE);
+        this.model.renderOuterRing(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, padColor);
 
         this.model.setArmRotation(entity.getLaunchPitch() + ARM_START_OFFSET_DEGREES + progress * PULL_BACK_DEGREES);
         this.model.renderArm(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, WHITE);
@@ -53,7 +54,7 @@ public class CatapultRenderer extends EntityRenderer<CatapultEntity> {
     }
 
     private static int redToGreen(float progress) {
-        return hsvToRgb(progress * 120.0F, 0.85F, 1.0F);
+        return hsvToRgb(progress * 120.0F, 1.0F, 1.0F);
     }
 
     private static int hsvToRgb(float hueDegrees, float saturation, float value) {

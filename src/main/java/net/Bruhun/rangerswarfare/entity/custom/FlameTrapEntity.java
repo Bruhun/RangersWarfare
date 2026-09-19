@@ -8,6 +8,8 @@ import net.Bruhun.rangerswarfare.item.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -94,11 +96,17 @@ public class FlameTrapEntity extends AbstractTrapEntity {
             if (this.tickCount % 10 == 0) {
                 burnTargetsInRange();
             }
+            if (this.tickCount % 20 == 0) {
+                this.level().playSound(null, this.blockPosition(), SoundEvents.FIRE_AMBIENT,
+                        SoundSource.BLOCKS, 0.8F, 0.5F);
+            }
         } else if (this.tickCount % 10 == 0) {
             List<LivingEntity> targets = findTargetsInRange(getDistance());
             if (!targets.isEmpty()) {
                 this.activeTicksRemaining = Math.max((int) (getDuration() * 20), 1);
                 burnTargets(targets);
+                this.level().playSound(null, this.blockPosition(), SoundEvents.FIRECHARGE_USE,
+                        SoundSource.BLOCKS, 1.0F, 1.0F);
                 this.consumeUse();
             }
         }
