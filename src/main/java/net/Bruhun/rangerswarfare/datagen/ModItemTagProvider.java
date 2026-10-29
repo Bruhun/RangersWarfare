@@ -23,7 +23,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
     }
 
     @Override
-    protected void addTags(@NotNull HolderLookup.Provider provider) {
+    protected void addTags(HolderLookup.Provider provider) {
         tag(ModTags.Items.TRANSFORMABLE)
                 .add(ModItems.SULPHUR.get())
                 .add(ModItems.TESTAMENT.get())
