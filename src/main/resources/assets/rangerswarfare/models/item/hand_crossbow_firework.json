@@ -1,6 +1,0 @@
-{
-  "parent": "rangerswarfare:item/hand_crossbow",
-  "textures": {
-    "layer0": "minecraft:item/crossbow_firework"
-  }
-}
