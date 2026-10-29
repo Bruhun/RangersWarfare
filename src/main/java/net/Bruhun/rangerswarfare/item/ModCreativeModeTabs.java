@@ -28,6 +28,7 @@ public class ModCreativeModeTabs {
                                 output.accept(ModItems.FLAME_TRAP);
                                 output.accept(ModItems.CATAPULT);
                                 output.accept(ModItems.TRAP_TOOLS);
+                                output.accept(ModItems.CONE_HAT);
                                 }).build());
 
     public static void register(IEventBus eventBus) {

@@ -2,13 +2,19 @@ package net.Bruhun.rangerswarfare.item;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
 import net.Bruhun.rangerswarfare.item.custom.CatapultItem;
+import net.Bruhun.rangerswarfare.item.custom.ConeHatItem;
 import net.Bruhun.rangerswarfare.item.custom.FlameTrapItem;
 import net.Bruhun.rangerswarfare.item.custom.HandCrossbowItem;
 import net.Bruhun.rangerswarfare.item.custom.TestamentItem;
 import net.Bruhun.rangerswarfare.item.custom.TrapToolsItem;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -32,6 +38,18 @@ public class ModItems {
 
     public static final DeferredItem<Item> TRAP_TOOLS = ITEMS.register("trap_tools",
             () -> new TrapToolsItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<Item> CONE_HAT = ITEMS.register("cone_hat",
+            () -> new ConeHatItem(new Item.Properties()
+                    .durability(165) // iron helmet durability
+                    .attributes(ItemAttributeModifiers.builder()
+                            .add(Attributes.ARMOR,
+                                    new AttributeModifier(
+                                            ResourceLocation.fromNamespaceAndPath(RangersWarfare.MODID, "cone_hat_armor"),
+                                            2.0, // iron helmet defense
+                                            AttributeModifier.Operation.ADD_VALUE),
+                                    EquipmentSlotGroup.HEAD)
+                            .build())));
 
     public static final DeferredItem<BlockItem> TEST_BLOCK_ITEM =
             ITEMS.register("test_block",

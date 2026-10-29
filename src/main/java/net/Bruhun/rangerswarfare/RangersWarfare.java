@@ -6,8 +6,12 @@ import net.Bruhun.rangerswarfare.item.ModCreativeModeTabs;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -93,6 +97,18 @@ public class RangersWarfare {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
 
+    }
+
+    // The cone hat is not an ArmorItem, so NeoForge skips it when damaging armor.
+    // Give it iron-helmet behavior by applying the same durability damage vanilla applies to armor.
+    @SubscribeEvent
+    public void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
+        if (!event.isCanceled() && event.getEntity() instanceof Player player) {
+            ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
+            if (helmet.is(ModItems.CONE_HAT.get()) && helmet.canBeHurtBy(event.getSource())) {
+                helmet.hurtAndBreak((int) Math.max(1.0F, event.getAmount() / 4.0F), player, EquipmentSlot.HEAD);
+            }
+        }
     }
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
