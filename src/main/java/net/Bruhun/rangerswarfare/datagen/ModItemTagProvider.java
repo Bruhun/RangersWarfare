@@ -1,9 +1,7 @@
-// Generates item tags (e.g. the transformable tag used by Trap Tools).
-// Output: data/<modid>/tags/item/
+// Generates item tags. Output: data/<modid>/tags/item/
+// (Empty for now - add custom tags here, e.g. a transformable tag for Trap Tools.)
 package net.Bruhun.rangerswarfare.datagen;
 
-import net.Bruhun.rangerswarfare.item.ModItems;
-import net.Bruhun.rangerswarfare.util.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -24,12 +22,6 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(ModTags.Items.TRANSFORMABLE)
-                .add(ModItems.SULPHUR.get())
-                .add(ModItems.TESTAMENT.get())
-                .add(ModItems.TRAP_TOOLS.get())
-                .add(ModItems.CATAPULT.get())
-                .add(ModItems.FLAME_TRAP.get())
-                .add(ModItems.HAND_CROSSBOW.get());
+
     }
 }
