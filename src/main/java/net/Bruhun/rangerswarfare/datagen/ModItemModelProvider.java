@@ -26,6 +26,60 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CATAPULT.get());
         basicItem(ModItems.FLAME_TRAP.get());
         handCrossbow(ModItems.HAND_CROSSBOW.getId().getPath());
+        galeForce(ModItems.GALE_FORCE.getId().getPath());
+    }
+
+    private void galeForce(String name) {
+        ItemModelBuilder base = getBuilder(name)
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("layer0", modLoc("item/galeforce/galeforce_standby"));
+
+        base.transforms()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(-90.0F, 0.0F, -60.0F).translation(2.0F, 0.1F, -3.0F).scale(0.9F).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).rotation(-90.0F, 0.0F, 30.0F).translation(2.0F, 0.1F, -3.0F).scale(0.9F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(-90.0F, 0.0F, -55.0F).translation(1.13F, 3.2F, 1.13F).scale(0.68F).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(-90.0F, 0.0F, 35.0F).translation(1.13F, 3.2F, 1.13F).scale(0.68F).end()
+                .end();
+
+        ItemModelBuilder pulling0 = getBuilder(name + "_pulling_0")
+                .parent(base)
+                .texture("layer0", modLoc("item/galeforce/galeforce_pulling_0"));
+        ItemModelBuilder pulling1 = getBuilder(name + "_pulling_1")
+                .parent(base)
+                .texture("layer0", modLoc("item/galeforce/galeforce_pulling_1"));
+        ItemModelBuilder pulling2 = getBuilder(name + "_pulling_2")
+                .parent(base)
+                .texture("layer0", modLoc("item/galeforce/galeforce_pulling_2"));
+        ItemModelBuilder arrow = getBuilder(name + "_arrow")
+                .parent(base)
+                .texture("layer0", modLoc("item/galeforce/galeforce_arrow"));
+        ItemModelBuilder testament = getBuilder(name + "_testament")
+                .parent(base)
+                .texture("layer0", modLoc("item/galeforce/galeforce_testament"));
+
+        base.override()
+                .predicate(ResourceLocation.withDefaultNamespace("pulling"), 1.0F)
+                .model(pulling0)
+                .end()
+                .override()
+                .predicate(ResourceLocation.withDefaultNamespace("pulling"), 1.0F)
+                .predicate(ResourceLocation.withDefaultNamespace("pull"), 0.58F)
+                .model(pulling1)
+                .end()
+                .override()
+                .predicate(ResourceLocation.withDefaultNamespace("pulling"), 1.0F)
+                .predicate(ResourceLocation.withDefaultNamespace("pull"), 1.0F)
+                .model(pulling2)
+                .end()
+                .override()
+                .predicate(ResourceLocation.withDefaultNamespace("charged"), 1.0F)
+                .model(arrow)
+                .end()
+                .override()
+                .predicate(ResourceLocation.withDefaultNamespace("charged"), 1.0F)
+                .predicate(modLoc("testament"), 1.0F)
+                .model(testament)
+                .end();
     }
 
     private void handCrossbow(String name) {

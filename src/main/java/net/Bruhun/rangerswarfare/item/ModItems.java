@@ -4,6 +4,7 @@ import net.Bruhun.rangerswarfare.RangersWarfare;
 import net.Bruhun.rangerswarfare.item.custom.CatapultItem;
 import net.Bruhun.rangerswarfare.item.custom.ConeHatItem;
 import net.Bruhun.rangerswarfare.item.custom.FlameTrapItem;
+import net.Bruhun.rangerswarfare.item.custom.GaleForceItem;
 import net.Bruhun.rangerswarfare.item.custom.HandCrossbowItem;
 import net.Bruhun.rangerswarfare.item.custom.TestamentItem;
 import net.Bruhun.rangerswarfare.item.custom.TrapToolsItem;
@@ -72,6 +73,12 @@ public class ModItems {
                             .durability(300)
                             .component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)));
 
+    public static final DeferredItem<GaleForceItem> GALE_FORCE =
+            ITEMS.register("gale_force",
+                    () -> new GaleForceItem(new Item.Properties()
+                            .stacksTo(1)
+                            .durability(460)
+                            .component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)));
 
 
     public static void register(IEventBus eventBus) {

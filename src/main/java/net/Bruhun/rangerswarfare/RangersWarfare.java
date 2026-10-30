@@ -5,6 +5,7 @@ import net.Bruhun.rangerswarfare.client.renderer.entity.TestamentArrowRenderer;
 import net.Bruhun.rangerswarfare.item.ModCreativeModeTabs;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +25,10 @@ import net.Bruhun.rangerswarfare.client.renderer.entity.HandCrossbowBoltRenderer
 import net.Bruhun.rangerswarfare.item.ModItems;
 import net.Bruhun.rangerswarfare.item.ModRecipes;
 import net.Bruhun.rangerswarfare.menu.ModMenuTypes;
+import net.Bruhun.rangerswarfare.network.GaleForceDashPayload;
 import net.Bruhun.rangerswarfare.network.TrapSettingPayload;
+import net.Bruhun.rangerswarfare.worldgen.ModConfiguredFeatures;
+import net.Bruhun.rangerswarfare.worldgen.ModPlacedFeatures;
 import net.Bruhun.rangerswarfare.client.screen.TrapConfigScreen;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -69,8 +73,12 @@ public class RangersWarfare {
         ModEntities.register(modEventBus);
         ModMenuTypes.register(modEventBus);
 
+        ModConfiguredFeatures.register(modEventBus);
+        ModPlacedFeatures.register(modEventBus);
+
         new PayloadRegistrar("1")
-                .playToServer(TrapSettingPayload.TYPE, TrapSettingPayload.STREAM_CODEC, TrapSettingPayload::handle);
+                .playToServer(TrapSettingPayload.TYPE, TrapSettingPayload.STREAM_CODEC, TrapSettingPayload::handle)
+                .playToServer(GaleForceDashPayload.TYPE, GaleForceDashPayload.STREAM_CODEC, GaleForceDashPayload::handle);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
@@ -136,7 +144,27 @@ public class RangersWarfare {
 
             ItemProperties.register(ModItems.HAND_CROSSBOW.get(), ResourceLocation.withDefaultNamespace("firework"),
                     (stack, level, entity, seed) -> entity != null && CrossbowItem.isCharged(stack)
-                            && stack.get(DataComponents.CHARGED_PROJECTILES).contains(Items.FIREWORK_ROCKET) ? 1.0F : 0.0F);
+                            && stack.getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)
+                                    .contains(Items.FIREWORK_ROCKET) ? 1.0F : 0.0F);
+
+            ItemProperties.register(ModItems.GALE_FORCE.get(), ResourceLocation.withDefaultNamespace("pull"),
+                    (stack, level, entity, seed) -> entity == null ? 0.0F
+                            : CrossbowItem.isCharged(stack) ? 0.0F
+                            : (float) (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks())
+                                    / (float) Config.GALEFORCE_CHARGE_TICKS.get());
+
+            ItemProperties.register(ModItems.GALE_FORCE.get(), ResourceLocation.withDefaultNamespace("pulling"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem()
+                            && entity.getUseItem() == stack ? 1.0F : 0.0F);
+
+            ItemProperties.register(ModItems.GALE_FORCE.get(), ResourceLocation.withDefaultNamespace("charged"),
+                    (stack, level, entity, seed) -> entity != null && CrossbowItem.isCharged(stack) ? 1.0F : 0.0F);
+
+            ItemProperties.register(ModItems.GALE_FORCE.get(),
+                    ResourceLocation.fromNamespaceAndPath(MODID, "testament"),
+                    (stack, level, entity, seed) -> entity != null && CrossbowItem.isCharged(stack)
+                            && stack.getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)
+                                    .contains(ModItems.TESTAMENT.get()) ? 1.0F : 0.0F);
 
 
             EntityRenderers.register(ModEntities.TESTAMENT_ARROW.get(), TestamentArrowRenderer::new);

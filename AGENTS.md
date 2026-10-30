@@ -7,7 +7,8 @@ Guidance for working on this codebase.
 - **Mod:** Rangers Warfare (`modid = rangerswarfare`) — ranged/strategic combat mod: crossbows, arrows, and deployable traps.
 - **Stack:** Minecraft **1.21**, **NeoForge 21.0.167**, Parchment mappings (2024.11.10), Java 21, ModDevGradle 2.0.143.
 - **Root package:** `net.Bruhun.rangerswarfare`.
-- **Build/run:** `.\gradlew.bat build` (compile+jar), `.\gradlew.bat runClient` (dev client). Run from the repo root.
+- **Build/run:** `.\gradlew.bat build` (compile+jar), `.\gradlew.bat runClient` (dev client), `.\gradlew.bat runGameTestServer` (game tests), `.\gradlew.bat runData` (datagen). Run from the repo root.
+- **Tunable values:** every config value, GUI slider range, worldgen number, and data map entry must be documented in `documentation.md` at the repo root. Update it whenever you add or change one of these.
 - `todo.md` at the root is the working plan for the catapult rework — it is **gitignored**.
 
 ## Package structure
@@ -41,6 +42,15 @@ net.Bruhun.rangerswarfare
 │   └── TrapConfigMenu.java  no-inventory menu; DataSlots carry entityId + settings (×10)
 ├── network/
 │   └── TrapSettingPayload.java  client→server slider value (entityId, index, rawValue)
+├── gametest/
+│   └── ModGameTests.java    @GameTestHolder catapult tests; templates in data/rangerswarfare/structure/
+├── datagen/                 runData providers: loot, tags, recipes, models,
+│                            blockstates, ModDatapackProvider (worldgen), ModDataMapProvider
+├── worldgen/
+│   ├── ModConfiguredFeatures.java  sulphur ore feature (+ datagen bootstrap)
+│   ├── ModPlacedFeatures.java      placement: count 12, -64..80, overworld (+ bootstrap)
+│   └── ModBiomeModifiers.java      datapack biome modifier (bootstrap only — biomes are
+│                                   datapack-driven in 1.21, no runtime registration)
 └── client/                  ALL client-only code
     ├── model/               CatapultModel, FlameTrapModel
     ├── renderer/entity/     CatapultRenderer, FlameTrapRenderer, projectile renderers
