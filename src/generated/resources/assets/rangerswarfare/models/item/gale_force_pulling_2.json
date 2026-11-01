@@ -1,0 +1,6 @@
+{
+  "parent": "rangerswarfare:item/gale_force",
+  "textures": {
+    "layer0": "rangerswarfare:item/galeforce/galeforce_pulling_2"
+  }
+}
