@@ -61,6 +61,14 @@ or data map entry.**
 | `catapultChargeSeconds` | double | `2.0` | `0.0..10.0` | Charge time before throwing |
 | `catapultMaxUses` | int | `10` | `0..1000` | Throws before the trap breaks. `0` = never breaks |
 
+### Bear trap
+
+| Key | Type | Default | Range | Notes |
+| --- | --- | --- | --- | --- |
+| `bearTrapDamage` | double | `4.0` | `0.0..50.0` | Damage when the trap snaps shut |
+| `bearTrapDuration` | double | `8.0` | `0.0..30.0` | Hold duration in seconds before the trap re-opens or breaks |
+| `bearTrapMaxUses` | int | `10` | `0..1000` | Snaps before the trap breaks. `0` = never breaks |
+
 ---
 
 ## 2. Per-trap GUI slider ranges
@@ -84,6 +92,14 @@ Hardcoded in each entity's `SETTINGS` list (`TrapSetting` = key, min, max, step)
 | `force` | 0.5 | 5.0 | 0.1 |
 | `launchAngle` | 5.0 | 90.0 | 1.0 |
 | `maxUses` | 0 | 100 | 1 |
+
+### Bear trap (`BearTrapModel`)
+
+| Slider | Min | Max | Step |
+| --- | --- | --- | --- |
+| `damage` | 0.5 | 20.0 | 0.5 |
+| `duration` | 0.0 | 10.0 | 0.5 |
+| `maxUses` | 0 | 10 | 1 |
 
 ---
 
@@ -129,6 +145,10 @@ Not configurable yet; listed for visibility. Move them to `Config.java` if tunin
 | Flame trap burn tick | every `10` ticks | While active |
 | Flame jet particles | every `2` ticks | While active |
 | Flame trap sound loop | every `20` ticks | While active |
+| Bear trap trigger scan | every `10` ticks | While idle |
+| Bear trap cooldown | `20` ticks | After a hold ends |
+| Bear trap jaw snap | `TRIGGER_TICKS = 4` | Ticks to fully close/reopen the jaws (`BearTrapEntity`) |
+| Bear trap jaw closed angle | `75` degrees | `CLOSED_DEGREES` in `BearTrapRenderer`; jaws rotate on Y |
 | Cone hat durability loss | `max(1, damage / 4)` per hit | `RangersWarfare.onLivingIncomingDamage` |
 | GaleForce auto-load | auto-completes the load at full draw while charging; player must start the charge | `GaleForceItem.inventoryTick` |
 | GaleForce draw time | `galeForceChargeTicks` config, default `8` ticks | `Config.GALEFORCE_CHARGE_TICKS` |

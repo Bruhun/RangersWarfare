@@ -76,6 +76,10 @@ public abstract class AbstractTrapEntity extends Entity {
         return this.settings[index];
     }
 
+    protected int getUsesRemaining() {
+        return this.usesRemaining;
+    }
+
     public void setSettingValue(int index, double value) {
         if (index < 0 || index >= this.settings.length) {
             return;

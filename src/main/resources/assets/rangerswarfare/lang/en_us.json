@@ -5,12 +5,14 @@
   "item.rangerswarfare.hand_crossbow": "Hand Crossbow",
   "item.rangerswarfare.gale_force": "Gale Force",
   "item.rangerswarfare.flame_trap": "Flame Trap",
+  "item.rangerswarfare.bear_trap": "Bear Trap",
   "item.rangerswarfare.catapult": "Catapult",
   "item.rangerswarfare.trap_tools": "Trap Tools",
   "item.rangerswarfare.cone_hat": "Cone Hat",
 
   "entity.rangerswarfare.testament_arrow": "Testament Arrow Entity",
   "entity.rangerswarfare.flame_trap": "Flame Trap Entity",
+  "entity.rangerswarfare.bear_trap": "Bear Trap Entity",
   "entity.rangerswarfare.catapult": "Catapult Entity",
 
   "block.rangerswarfare.test_block": "Test Block (Airvent)",

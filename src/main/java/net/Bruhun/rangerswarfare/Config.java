@@ -93,5 +93,20 @@ public class Config {
                     .comment("Catapult throws before it breaks and turns into a broken block. 0 = never breaks. default = 10")
                     .defineInRange("catapultMaxUses", 10, 0, 1000);
 
+    public static final ModConfigSpec.DoubleValue BEAR_TRAP_DAMAGE =
+            BUILDER
+                    .comment("Bear trap damage to entities. default = 4.0")
+                    .defineInRange("bearTrapDamage", 4.0D, 0.0D, 50.0D);
+
+    public static final ModConfigSpec.DoubleValue BEAR_TRAP_DURATION =
+            BUILDER
+                    .comment("Bear trap hold duration in seconds after snapping shut. default = 8.0")
+                    .defineInRange("bearTrapDuration", 8.0D, 0.0D, 30.0D);
+
+    public static final ModConfigSpec.IntValue BEAR_TRAP_MAX_USES =
+            BUILDER
+                    .comment("Bear trap snaps before it breaks and turns into a broken block. 0 = never breaks. default = 10")
+                    .defineInRange("bearTrapMaxUses", 10, 0, 1000);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 }

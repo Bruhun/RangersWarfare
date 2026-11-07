@@ -22,7 +22,8 @@ public class BrokenTrapBlock extends Block {
 
     public enum TrapType implements StringRepresentable {
         FLAME("flame"),
-        CATAPULT("catapult");
+        CATAPULT("catapult"),
+        BEAR("bear");
 
         private final String name;
 
@@ -55,7 +56,11 @@ public class BrokenTrapBlock extends Block {
         }
         if (!level.isClientSide()) {
             TrapType type = state.getValue(TRAP_TYPE);
-            ItemStack trapStack = new ItemStack(type == TrapType.FLAME ? ModItems.FLAME_TRAP.get() : ModItems.CATAPULT.get());
+            ItemStack trapStack = switch (type) {
+                case FLAME -> new ItemStack(ModItems.FLAME_TRAP.get());
+                case CATAPULT -> new ItemStack(ModItems.CATAPULT.get());
+                case BEAR -> new ItemStack(ModItems.BEAR_TRAP.get());
+            };
             Block.popResource(level, pos, trapStack);
             level.removeBlock(pos, false);
             level.playSound(null, pos, SoundEvents.METAL_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);

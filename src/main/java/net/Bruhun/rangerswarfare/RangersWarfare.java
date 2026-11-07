@@ -17,8 +17,10 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 import net.Bruhun.rangerswarfare.block.ModBlocks;
+import net.Bruhun.rangerswarfare.client.model.BearTrapModel;
 import net.Bruhun.rangerswarfare.client.model.CatapultModel;
 import net.Bruhun.rangerswarfare.client.model.FlameTrapModel;
+import net.Bruhun.rangerswarfare.client.renderer.entity.BearTrapRenderer;
 import net.Bruhun.rangerswarfare.client.renderer.entity.CatapultRenderer;
 import net.Bruhun.rangerswarfare.client.renderer.entity.FlameTrapRenderer;
 import net.Bruhun.rangerswarfare.client.renderer.entity.HandCrossbowBoltRenderer;
@@ -174,6 +176,8 @@ public class RangersWarfare {
             EntityRenderers.register(ModEntities.FLAME_TRAP.get(), FlameTrapRenderer::new);
 
             EntityRenderers.register(ModEntities.CATAPULT.get(), CatapultRenderer::new);
+
+            EntityRenderers.register(ModEntities.BEAR_TRAP.get(), BearTrapRenderer::new);
         }
 
         @SubscribeEvent
@@ -185,6 +189,7 @@ public class RangersWarfare {
         static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
             event.registerLayerDefinition(FlameTrapModel.LAYER_LOCATION, FlameTrapModel::createBodyLayer);
             event.registerLayerDefinition(CatapultModel.LAYER_LOCATION, CatapultModel::createBodyLayer);
+            event.registerLayerDefinition(BearTrapModel.LAYER_LOCATION, BearTrapModel::createBodyLayer);
         }
     }
 }

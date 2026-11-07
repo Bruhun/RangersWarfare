@@ -1,6 +1,7 @@
 package net.Bruhun.rangerswarfare.item;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
+import net.Bruhun.rangerswarfare.item.custom.BearTrapItem;
 import net.Bruhun.rangerswarfare.item.custom.CatapultItem;
 import net.Bruhun.rangerswarfare.item.custom.ConeHatItem;
 import net.Bruhun.rangerswarfare.item.custom.FlameTrapItem;
@@ -33,6 +34,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> FLAME_TRAP = ITEMS.register("flame_trap",
             () -> new FlameTrapItem(new Item.Properties()));
+
+    public static final DeferredItem<Item> BEAR_TRAP = ITEMS.register("bear_trap",
+            () -> new BearTrapItem(new Item.Properties()));
 
     public static final DeferredItem<Item> CATAPULT = ITEMS.register("catapult",
             () -> new CatapultItem(new Item.Properties()));

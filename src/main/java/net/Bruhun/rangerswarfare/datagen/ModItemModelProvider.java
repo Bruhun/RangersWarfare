@@ -25,6 +25,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TRAP_TOOLS.get());
         basicItem(ModItems.CATAPULT.get());
         basicItem(ModItems.FLAME_TRAP.get());
+        basicItem(ModItems.BEAR_TRAP.get());
         handCrossbow(ModItems.HAND_CROSSBOW.getId().getPath());
         galeForce(ModItems.GALE_FORCE.getId().getPath());
     }
