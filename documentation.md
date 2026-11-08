@@ -93,13 +93,13 @@ Hardcoded in each entity's `SETTINGS` list (`TrapSetting` = key, min, max, step)
 | `launchAngle` | 5.0 | 90.0 | 1.0 |
 | `maxUses` | 0 | 100 | 1 |
 
-### Bear trap (`BearTrapModel`)
+### Bear trap (`BearTrapEntity`)
 
 | Slider | Min | Max | Step |
 | --- | --- | --- | --- |
-| `damage` | 0.5 | 20.0 | 0.5 |
-| `duration` | 0.0 | 10.0 | 0.5 |
-| `maxUses` | 0 | 10 | 1 |
+| `damage` | 0.0 | 50.0 | 0.5 |
+| `duration` | 0.0 | 30.0 | 0.5 |
+| `maxUses` | 0 | 1000 | 1 |
 
 ---
 
@@ -146,6 +146,8 @@ Not configurable yet; listed for visibility. Move them to `Config.java` if tunin
 | Flame jet particles | every `2` ticks | While active |
 | Flame trap sound loop | every `20` ticks | While active |
 | Bear trap trigger scan | every `10` ticks | While idle |
+| Bear trap detection radius | `1.0` block | Hardcoded `getDistance()` in `BearTrapEntity`; entities must also have line of sight |
+| Bear trap hold strength | full immobilization | Held target is snapped to the trap's position and velocity zeroed every tick while active |
 | Bear trap cooldown | `20` ticks | After a hold ends |
 | Bear trap jaw snap | `TRIGGER_TICKS = 4` | Ticks to fully close/reopen the jaws (`BearTrapEntity`) |
 | Bear trap jaw closed angle | `75` degrees | `CLOSED_DEGREES` in `BearTrapRenderer`; jaws rotate on Y |

@@ -31,9 +31,9 @@ public class BearTrapEntity extends AbstractTrapEntity{
             SynchedEntityData.defineId(BearTrapEntity.class, EntityDataSerializers.INT);
 
     private static final List<TrapSetting> SETTINGS = List.of(
-            new TrapSetting("damage", 0.5, 20.0, 0.5),
-            new TrapSetting("duration", 0.0, 10.0, 0.5),
-            new TrapSetting("maxUses", 0.0, 10.0, 1.0));
+            new TrapSetting("damage", 0.0, 50.0, 0.5),
+            new TrapSetting("duration", 0.0, 30.0, 0.5),
+            new TrapSetting("maxUses", 0.0, 1000.0, 1.0));
 
     private int activeTicksRemaining;
     private int cooldownTicksRemaining;
