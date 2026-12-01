@@ -2,12 +2,15 @@ package net.Bruhun.rangerswarfare.client.screen;
 
 import net.Bruhun.rangerswarfare.entity.custom.AbstractTrapEntity;
 import net.Bruhun.rangerswarfare.entity.custom.TrapSetting;
+import net.Bruhun.rangerswarfare.entity.custom.TrapTargetMode;
 import net.Bruhun.rangerswarfare.menu.TrapConfigMenu;
 import net.Bruhun.rangerswarfare.network.TrapSettingPayload;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -41,12 +44,42 @@ public class TrapConfigScreen extends AbstractContainerScreen<TrapConfigMenu> {
             this.addRenderableWidget(new TrapSettingSlider(
                     this.leftPos + 10, y, this.imageWidth - 20, 20,
                     this.menu.getEntityId(), i, spec, this.menu.getSettingRaw(i)));
-            y += 26;
+            y += 24;
         }
     }
 
     @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        // Fix: AbstractContainerScreen.mouseDragged never forwards to the focused widget,
+        // so sliders inside container screens can't be dragged (only clicked).
+        GuiEventListener focused = this.getFocused();
+        if (button == 0 && focused != null && this.isDragging()) {
+            focused.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        }
+        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+    }
+
+    @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        // Replaces the default "Trap Configuration" + "Inventory" labels with a
+        // single centered white header.
+        AbstractTrapEntity trap = this.getTrap();
+        Component header = trap == null
+                ? this.title
+                : Component.translatable("gui.rangerswarfare.trap_config.named", trap.getTrapItem().getHoverName());
+        guiGraphics.drawString(this.font, header,
+                (this.imageWidth - this.font.width(header)) / 2, 8, 0xFFFFFF, false);
+    }
+
+    private AbstractTrapEntity getTrap() {
+        Entity entity = this.minecraft != null && this.minecraft.level != null
+                ? this.minecraft.level.getEntity(this.menu.getEntityId())
+                : null;
+        return entity instanceof AbstractTrapEntity trap ? trap : null;
     }
 
     private List<TrapSetting> resolveSettings() {
@@ -83,16 +116,21 @@ public class TrapConfigScreen extends AbstractContainerScreen<TrapConfigMenu> {
         }
 
         private double actualValue() {
-            return this.value * (this.spec.max() - this.spec.min()) + this.spec.min();
+            double actual = this.value * (this.spec.max() - this.spec.min()) + this.spec.min();
+            // Same rounding as the server, so the label always shows the value that is saved.
+            return this.spec.snap(actual);
         }
 
         private static Component label(TrapSetting spec, int rawValue) {
             double actual = rawValue / 10.0;
+            MutableComponent settingName = Component.translatable("setting.rangerswarfare." + spec.key());
+            if (spec.key().equals(TrapTargetMode.SETTING_KEY)) {
+                return settingName.append(": ").append(TrapTargetMode.fromValue(actual).getDisplayName());
+            }
             String valueText = spec.step() >= 1.0
                     ? String.format("%.0f", actual)
                     : String.format("%.1f", actual);
-            return Component.literal(
-                    Component.translatable("setting.rangerswarfare." + spec.key()).getString() + ": " + valueText);
+            return settingName.append(": " + valueText);
         }
     }
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hand_crossbow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "rangerswarfare:hand_crossbow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "rangerswarfare:gale_force"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hand_crossbow"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "rangerswarfare:gale_force"
+    ]
+  }
+}

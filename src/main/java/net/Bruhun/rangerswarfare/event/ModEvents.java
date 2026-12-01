@@ -1,17 +1,24 @@
 package net.Bruhun.rangerswarfare.event;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;
+import net.Bruhun.rangerswarfare.effect.ModEffects;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltEntity;
 import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowEntity;
+import net.Bruhun.rangerswarfare.item.custom.GhillieSet;
+import net.Bruhun.rangerswarfare.tags.ModTags;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.PlayLevelSoundEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 @EventBusSubscriber(modid = RangersWarfare.MODID, bus = EventBusSubscriber.Bus.GAME)
 public class ModEvents {
@@ -45,5 +52,36 @@ public class ModEvents {
                 instance.getAmplifier(),
                 instance.isAmbient(),
                 instance.isVisible())));
+    }
+
+    @SubscribeEvent
+    // Tesla stun: a shocked entity cannot land direct hits (melee). Server-side, so it also
+    // applies to players whose client ignores the movement lock.
+    public static void onStunnedAttack(LivingIncomingDamageEvent event) {
+        if (!event.isCanceled()
+                && event.getSource().getDirectEntity() instanceof LivingEntity attacker
+                && attacker.hasEffect(ModEffects.SHOCKED_EFFECT)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    // Full ghillie set: ignore trap damage (flame burns, tesla zaps, bear snaps).
+    public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
+        if (!event.isCanceled()
+                && event.getEntity() instanceof Player player
+                && event.getSource().is(ModTags.DamageTypeTags.TRAP_DAMAGE)
+                && GhillieSet.isFullSet(player)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    // Full ghillie set: silence footsteps/fall/swim. Fires on the server (sound is never
+    // broadcast to other players) and on the client (the wearer's own predicted sounds).
+    public static void onPlayLevelSoundAtEntity(PlayLevelSoundEvent.AtEntity event) {
+        if (GhillieSet.shouldSilenceSound(event.getEntity(), event.getSound())) {
+            event.setCanceled(true);
+        }
     }
 }

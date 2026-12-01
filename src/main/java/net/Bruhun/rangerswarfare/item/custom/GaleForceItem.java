@@ -5,6 +5,8 @@ import net.Bruhun.rangerswarfare.client.GaleForceClientHooks;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltEntity;
 import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowEntity;
 import net.Bruhun.rangerswarfare.item.ModItems;
+import net.Bruhun.rangerswarfare.network.GaleForceDashPayload;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -59,9 +61,16 @@ public class GaleForceItem extends CrossbowItem {
     @Override
     public void performShooting(Level level, LivingEntity shooter, InteractionHand hand, ItemStack weapon,
                                 float velocity, float inaccuracy, @Nullable LivingEntity target) {
+        boolean wasCharged = CrossbowItem.isCharged(weapon);
         super.performShooting(level, shooter, hand, weapon, velocity, inaccuracy, target);
+        if (!wasCharged) {
+            return;
+        }
         if (level.isClientSide()) {
             GaleForceClientHooks.onGaleForceShoot(shooter);
+        } else if (shooter instanceof ServerPlayer player) {
+            // Still charged means an ArrowLooseEvent listener cancelled the shot: no dash.
+            GaleForceDashPayload.onServerShot(player, !CrossbowItem.isCharged(weapon));
         }
     }
 

@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class TrapConfigMenu extends AbstractContainerMenu {
 
-    public static final int MAX_SETTINGS = 4;
+    public static final int MAX_SETTINGS = 6;
     public static final int DATA_ENTITY_ID = 0;
 
     private final AbstractTrapEntity trap;

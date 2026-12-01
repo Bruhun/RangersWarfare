@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "rangerswarfare:hand_crossbow"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "rangerswarfare:gale_force"
+  }
+}

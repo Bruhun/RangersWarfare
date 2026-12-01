@@ -3,10 +3,12 @@ package net.Bruhun.rangerswarfare.item;
 import net.Bruhun.rangerswarfare.RangersWarfare;
 import net.Bruhun.rangerswarfare.item.custom.BearTrapItem;
 import net.Bruhun.rangerswarfare.item.custom.CatapultItem;
-import net.Bruhun.rangerswarfare.item.custom.ConeHatItem;
+//import net.Bruhun.rangerswarfare.item.custom.ConeHatItem;
 import net.Bruhun.rangerswarfare.item.custom.FlameTrapItem;
 import net.Bruhun.rangerswarfare.item.custom.GaleForceItem;
+import net.Bruhun.rangerswarfare.item.custom.GhillieArmorItem;
 import net.Bruhun.rangerswarfare.item.custom.HandCrossbowItem;
+import net.Bruhun.rangerswarfare.item.custom.TeslaTrapItem;
 import net.Bruhun.rangerswarfare.item.custom.TestamentItem;
 import net.Bruhun.rangerswarfare.item.custom.TrapToolsItem;
 import net.minecraft.core.component.DataComponents;
@@ -14,6 +16,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -41,27 +45,25 @@ public class ModItems {
     public static final DeferredItem<Item> CATAPULT = ITEMS.register("catapult",
             () -> new CatapultItem(new Item.Properties()));
 
+    public static final DeferredItem<Item> TESLA_TRAP = ITEMS.register("tesla_trap",
+            () -> new TeslaTrapItem(new Item.Properties()));
+
     public static final DeferredItem<Item> TRAP_TOOLS = ITEMS.register("trap_tools",
             () -> new TrapToolsItem(new Item.Properties().stacksTo(1)));
 
-    public static final DeferredItem<Item> CONE_HAT = ITEMS.register("cone_hat",
-            () -> new ConeHatItem(new Item.Properties()
-                    .durability(165) // iron helmet durability
-                    .attributes(ItemAttributeModifiers.builder()
-                            .add(Attributes.ARMOR,
-                                    new AttributeModifier(
-                                            ResourceLocation.fromNamespaceAndPath(RangersWarfare.MODID, "cone_hat_armor"),
-                                            2.0, // iron helmet defense
-                                            AttributeModifier.Operation.ADD_VALUE),
-                                    EquipmentSlotGroup.HEAD)
-                            .build())));
-
-    public static final DeferredItem<BlockItem> TEST_BLOCK_ITEM =
-            ITEMS.register("test_block",
-                    () -> new BlockItem(
-                            ModBlocks.TEST_BLOCK.get(),
-                            new Item.Properties()
-                    ));
+    // Cone hat is not being released yet. To bring it back, uncomment it here, in ConeHatItem,
+    // ModCreativeModeTabs and RangersWarfare, and remove its two excludes in build.gradle.
+//    public static final DeferredItem<Item> CONE_HAT = ITEMS.register("cone_hat",
+//            () -> new ConeHatItem(new Item.Properties()
+//                    .durability(165) // iron helmet durability
+//                    .attributes(ItemAttributeModifiers.builder()
+//                            .add(Attributes.ARMOR,
+//                                    new AttributeModifier(
+//                                            ResourceLocation.fromNamespaceAndPath(RangersWarfare.MODID, "cone_hat_armor"),
+//                                            2.0, // iron helmet defense
+//                                            AttributeModifier.Operation.ADD_VALUE),
+//                                    EquipmentSlotGroup.HEAD)
+//                            .build())));
 
     public static final DeferredItem<BlockItem> SULPHUR_ORE_ITEM =
             ITEMS.register("sulphur_ore",
@@ -83,6 +85,28 @@ public class ModItems {
                             .stacksTo(1)
                             .durability(460)
                             .component(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)));
+
+    // Ghillie set: all four pieces use custom 3D oak-leaf armor models.
+    // Durability multiplier 1 gives the lowest armor durability the game allows (11/16/15/13).
+    public static final DeferredItem<ArmorItem> GHILLIE_HOOD =
+            ITEMS.register("ghillie_hood",
+                    () -> new GhillieArmorItem(ArmorMaterials.CHAIN, ArmorItem.Type.HELMET,
+                            new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(1))));
+
+    public static final DeferredItem<ArmorItem> GHILLIE_SUIT =
+            ITEMS.register("ghillie_suit",
+                    () -> new GhillieArmorItem(ArmorMaterials.CHAIN, ArmorItem.Type.CHESTPLATE,
+                            new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(1))));
+
+    public static final DeferredItem<ArmorItem> GHILLIE_LEGGINGS =
+            ITEMS.register("ghillie_leggings",
+                    () -> new GhillieArmorItem(ArmorMaterials.CHAIN, ArmorItem.Type.LEGGINGS,
+                            new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(1))));
+
+    public static final DeferredItem<ArmorItem> GHILLIE_BOOTS =
+            ITEMS.register("ghillie_boots",
+                    () -> new GhillieArmorItem(ArmorMaterials.CHAIN, ArmorItem.Type.BOOTS,
+                            new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(1))));
 
 
     public static void register(IEventBus eventBus) {

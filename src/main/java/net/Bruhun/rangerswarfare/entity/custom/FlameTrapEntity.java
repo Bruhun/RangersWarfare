@@ -3,8 +3,9 @@ package net.Bruhun.rangerswarfare.entity.custom;
 import java.util.List;
 
 import net.Bruhun.rangerswarfare.Config;
-import net.Bruhun.rangerswarfare.block.BrokenTrapBlock;
+import net.Bruhun.rangerswarfare.damage.ModDamageTypes;
 import net.Bruhun.rangerswarfare.item.ModItems;
+import net.Bruhun.rangerswarfare.item.custom.GhillieSet;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -12,8 +13,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -23,10 +22,11 @@ public class FlameTrapEntity extends AbstractTrapEntity {
             { 1.0, 0.0 }, { -1.0, 0.0 }, { 0.0, 1.0 }, { 0.0, -1.0 } };
 
     private static final List<TrapSetting> SETTINGS = List.of(
-            new TrapSetting("damage", 0.0, 50.0, 0.1),
+            new TrapSetting("damage", 0.0, 10.0, 1.0),
             new TrapSetting("duration", 0.0, 30.0, 0.1),
             new TrapSetting("distance", 1.0, 15.0, 0.1),
-            new TrapSetting("maxUses", 0.0, 100.0, 1.0));
+            new TrapSetting("maxUses", 0.0, 30.0, 1.0),
+            new TrapSetting(TrapTargetMode.SETTING_KEY, 0.0, TrapTargetMode.values().length - 1, 1.0));
 
     private int activeTicksRemaining;
 
@@ -45,7 +45,8 @@ public class FlameTrapEntity extends AbstractTrapEntity {
             case 0 -> Config.FLAME_TRAP_BURN_DAMAGE.get();
             case 1 -> Config.FLAME_TRAP_BURN_DURATION.get();
             case 2 -> Config.FLAME_TRAP_BURN_DISTANCE.get();
-            default -> Config.FLAME_TRAP_MAX_USES.get();
+            case 3 -> Config.FLAME_TRAP_MAX_USES.get();
+            default -> Config.TRAP_TARGET_MODE.get();
         };
     }
 
@@ -65,10 +66,6 @@ public class FlameTrapEntity extends AbstractTrapEntity {
         return new ItemStack(ModItems.FLAME_TRAP.get());
     }
 
-    @Override
-    public BrokenTrapBlock.TrapType getTrapType() {
-        return BrokenTrapBlock.TrapType.FLAME;
-    }
 
     public double getDamage() {
         return getSettingValue(0);
@@ -80,6 +77,10 @@ public class FlameTrapEntity extends AbstractTrapEntity {
 
     public double getDistance() {
         return getSettingValue(2);
+    }
+
+    public TrapTargetMode getTargetMode() {
+        return TrapTargetMode.fromValue(getSettingValue(4));
     }
 
     @Override
@@ -101,7 +102,7 @@ public class FlameTrapEntity extends AbstractTrapEntity {
                         SoundSource.BLOCKS, 0.8F, 0.5F);
             }
         } else if (this.tickCount % 10 == 0) {
-            List<LivingEntity> targets = findTargetsInRange(getDistance());
+            List<LivingEntity> targets = findTargetsInRange(getDistance(), false);
             if (!targets.isEmpty()) {
                 this.activeTicksRemaining = Math.max((int) (getDuration() * 20), 1);
                 burnTargets(targets);
@@ -122,22 +123,29 @@ public class FlameTrapEntity extends AbstractTrapEntity {
     }
 
     private void burnTargetsInRange() {
-        burnTargets(findTargetsInRange(getDistance()));
+        // Collateral damage while already active: stealthy (2-piece) wearers walking into
+        // the flames do get burned; full-set wearers are skipped and also immune via the
+        // trap damage tag in ModEvents.
+        burnTargets(findTargetsInRange(getDistance(), true));
     }
 
     private void burnTargets(List<LivingEntity> targets) {
         targets.forEach(target -> {
-            target.hurt(this.level().damageSources().onFire(), (float) getDamage());
+            if (GhillieSet.isFullSet(target)) {
+                return;
+            }
+            target.hurt(this.level().damageSources().source(ModDamageTypes.TRAP, this), (float) getDamage());
             target.setRemainingFireTicks((int) (getDuration() * 20));
         });
     }
 
-    private List<LivingEntity> findTargetsInRange(double radius) {
+    private List<LivingEntity> findTargetsInRange(double radius, boolean ignoreGhillieStealth) {
         double radiusSquared = radius * radius;
+        TrapTargetMode targetMode = getTargetMode();
         return this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(radius),
                 entity -> entity.isAlive()
-                        && (entity instanceof Mob || entity instanceof Player)
-                        && (this.getOwnerUUID() == null || !entity.getUUID().equals(this.getOwnerUUID()))
+                        && (ignoreGhillieStealth || !GhillieSet.isTrapStealthy(entity))
+                        && targetMode.canTarget(entity, this.getOwnerUUID())
                         && entity.distanceToSqr(this) <= radiusSquared
                         && entity.hasLineOfSight(this));
     }

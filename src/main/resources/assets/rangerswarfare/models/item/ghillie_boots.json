@@ -1,0 +1,42 @@
+{
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "rangerswarfare:item/ghillie_oak_leaves",
+		"particle": "rangerswarfare:item/ghillie_oak_leaves"
+	},
+	"elements": [
+		{
+			"from": [3, 5, 5],
+			"to": [9, 11, 11],
+			"faces": {
+				"north": {"uv": [0, 0, 6, 6], "texture": "#0"},
+				"east": {"uv": [6, 2, 12, 8], "texture": "#0"},
+				"south": {"uv": [10, 10, 16, 16], "texture": "#0"},
+				"west": {"uv": [2, 9, 8, 15], "texture": "#0"},
+				"up": {"uv": [9, 1, 15, 7], "texture": "#0"},
+				"down": {"uv": [4, 5, 10, 11], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7.01, 5.01, 5.01],
+			"to": [12.99, 10.99, 10.99],
+			"faces": {
+				"north": {"uv": [6, 8, 12, 14], "texture": "#0"},
+				"east": {"uv": [0, 6, 6, 12], "texture": "#0"},
+				"south": {"uv": [1, 1, 7, 7], "texture": "#0"},
+				"west": {"uv": [8, 0, 14, 6], "texture": "#0"},
+				"up": {"uv": [3, 10, 9, 16], "texture": "#0"},
+				"down": {"uv": [10, 4, 16, 10], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+		"thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+		"firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+		"firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+		"ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.3, 0.3, 0.3]},
+		"gui": {"rotation": [25, 210, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]},
+		"fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.6, 0.6, 0.6]}
+	}
+}

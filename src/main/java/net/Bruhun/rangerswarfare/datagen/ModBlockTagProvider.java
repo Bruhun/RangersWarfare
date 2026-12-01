@@ -24,7 +24,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.SULPHUR_ORE.get());
         tag(BlockTags.NEEDS_IRON_TOOL)
-                .add(ModBlocks.TEST_BLOCK.get())
                 .add(ModBlocks.SULPHUR_ORE.get());
     }
 }

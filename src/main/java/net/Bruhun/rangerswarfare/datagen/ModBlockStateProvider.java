@@ -16,8 +16,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         blockWithItem(ModBlocks.SULPHUR_ORE);
-        blockWithItem(ModBlocks.TEST_BLOCK);
-        blockWithItem(ModBlocks.BROKEN_TRAP);
     }
 
     private void blockWithItem(DeferredBlock<?> deferredBlock) {

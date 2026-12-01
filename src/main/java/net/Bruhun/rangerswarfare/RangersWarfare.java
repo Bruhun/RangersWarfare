@@ -1,5 +1,7 @@
 package net.Bruhun.rangerswarfare;
 
+import net.Bruhun.rangerswarfare.effect.ModEffects;
+import net.Bruhun.rangerswarfare.entity.ModAttachments;
 import net.Bruhun.rangerswarfare.entity.ModEntities;
 import net.Bruhun.rangerswarfare.client.renderer.entity.TestamentArrowRenderer;
 import net.Bruhun.rangerswarfare.item.ModCreativeModeTabs;
@@ -15,26 +17,48 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.slf4j.Logger;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import com.mojang.logging.LogUtils;
 import net.Bruhun.rangerswarfare.block.ModBlocks;
 import net.Bruhun.rangerswarfare.client.model.BearTrapModel;
 import net.Bruhun.rangerswarfare.client.model.CatapultModel;
 import net.Bruhun.rangerswarfare.client.model.FlameTrapModel;
+import net.Bruhun.rangerswarfare.client.model.TeslaTrapModel;
+import net.Bruhun.rangerswarfare.client.model.GhillieBodyModel;
+import net.Bruhun.rangerswarfare.client.model.GhillieBootsModel;
+import net.Bruhun.rangerswarfare.client.model.GhillieHoodModel;
+import net.Bruhun.rangerswarfare.client.model.GhillieLegsModel;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.Bruhun.rangerswarfare.client.particle.TeslaZapParticle;
 import net.Bruhun.rangerswarfare.client.renderer.entity.BearTrapRenderer;
 import net.Bruhun.rangerswarfare.client.renderer.entity.CatapultRenderer;
 import net.Bruhun.rangerswarfare.client.renderer.entity.FlameTrapRenderer;
+import net.Bruhun.rangerswarfare.client.renderer.entity.GhilliePlayerRenderer;
 import net.Bruhun.rangerswarfare.client.renderer.entity.HandCrossbowBoltRenderer;
+import net.Bruhun.rangerswarfare.client.renderer.entity.TeslaTrapRenderer;
 import net.Bruhun.rangerswarfare.item.ModItems;
 import net.Bruhun.rangerswarfare.item.ModRecipes;
 import net.Bruhun.rangerswarfare.menu.ModMenuTypes;
 import net.Bruhun.rangerswarfare.network.GaleForceDashPayload;
 import net.Bruhun.rangerswarfare.network.TrapSettingPayload;
+import net.Bruhun.rangerswarfare.particle.ModParticles;
 import net.Bruhun.rangerswarfare.worldgen.ModConfiguredFeatures;
 import net.Bruhun.rangerswarfare.worldgen.ModPlacedFeatures;
 import net.Bruhun.rangerswarfare.client.screen.TrapConfigScreen;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.resources.PlayerSkin;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
+import net.Bruhun.rangerswarfare.client.GhillieSetTooltip;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -73,7 +97,10 @@ public class RangersWarfare {
         ModItems.register(modEventBus);
         ModRecipes.register(modEventBus);
         ModEntities.register(modEventBus);
+        ModAttachments.register(modEventBus);
         ModMenuTypes.register(modEventBus);
+        ModParticles.register(modEventBus);
+        ModEffects.register(modEventBus);
 
         ModConfiguredFeatures.register(modEventBus);
         ModPlacedFeatures.register(modEventBus);
@@ -85,21 +112,22 @@ public class RangersWarfare {
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        // SERVER config: synced to clients on join, with optional per-world overrides (see Config).
+        modContainer.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
 
     }
 
-    // Add the example block item to the building blocks tab
+    // Add items to the vanilla combat tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(ModItems.TESTAMENT);
-        }
-        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS){
-            event.accept(ModItems.TEST_BLOCK_ITEM);
+            event.accept(ModItems.GHILLIE_HOOD);
+            event.accept(ModItems.GHILLIE_SUIT);
+            event.accept(ModItems.GHILLIE_LEGGINGS);
+            event.accept(ModItems.GHILLIE_BOOTS);
         }
     }
 
@@ -109,17 +137,18 @@ public class RangersWarfare {
 
     }
 
-    // The cone hat is not an ArmorItem, so NeoForge skips it when damaging armor.
-    // Give it iron-helmet behavior by applying the same durability damage vanilla applies to armor.
-    @SubscribeEvent
-    public void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
-        if (!event.isCanceled() && event.getEntity() instanceof Player player) {
-            ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
-            if (helmet.is(ModItems.CONE_HAT.get()) && helmet.canBeHurtBy(event.getSource())) {
-                helmet.hurtAndBreak((int) Math.max(1.0F, event.getAmount() / 4.0F), player, EquipmentSlot.HEAD);
-            }
-        }
-    }
+    // Cone hat is not being released yet (see ModItems).
+//    // The cone hat is not an ArmorItem, so NeoForge skips it when damaging armor.
+//    // Give it iron-helmet behavior by applying the same durability damage vanilla applies to armor.
+//    @SubscribeEvent
+//    public void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
+//        if (!event.isCanceled() && event.getEntity() instanceof Player player) {
+//            ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
+//            if (helmet.is(ModItems.CONE_HAT.get()) && helmet.canBeHurtBy(event.getSource())) {
+//                helmet.hurtAndBreak((int) Math.max(1.0F, event.getAmount() / 4.0F), player, EquipmentSlot.HEAD);
+//            }
+//        }
+//    }
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
     @EventBusSubscriber(modid = RangersWarfare.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -127,10 +156,6 @@ public class RangersWarfare {
 
         @SubscribeEvent
         static void onClientSetup(FMLClientSetupEvent event) {
-            // Some client setup code
-            LOGGER.info("HELLO FROM CLIENT SETUP");
-            LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
-
             ItemProperties.register(ModItems.HAND_CROSSBOW.get(), ResourceLocation.withDefaultNamespace("pull"),
                     (stack, level, entity, seed) -> entity == null ? 0.0F
                             : CrossbowItem.isCharged(stack) ? 0.0F
@@ -175,9 +200,26 @@ public class RangersWarfare {
 
             EntityRenderers.register(ModEntities.FLAME_TRAP.get(), FlameTrapRenderer::new);
 
+            EntityRenderers.register(ModEntities.TESLA_TRAP.get(), TeslaTrapRenderer::new);
+
             EntityRenderers.register(ModEntities.CATAPULT.get(), CatapultRenderer::new);
 
             EntityRenderers.register(ModEntities.BEAR_TRAP.get(), BearTrapRenderer::new);
+
+            // NeoForge 21.0 ignores EntityType.PLAYER entries in the normal renderer map:
+            // players always render via EntityRenderers#PLAYER_PROVIDERS (made accessible
+            // by the access transformer). Replace both skin providers so wide and slim
+            // players render through the ghillie renderer.
+            Map<PlayerSkin.Model, EntityRendererProvider<AbstractClientPlayer>> playerProviders =
+                    new EnumMap<>(PlayerSkin.Model.class);
+            playerProviders.put(PlayerSkin.Model.WIDE, ctx -> new GhilliePlayerRenderer(ctx, false));
+            playerProviders.put(PlayerSkin.Model.SLIM, ctx -> new GhilliePlayerRenderer(ctx, true));
+            EntityRenderers.PLAYER_PROVIDERS = playerProviders;
+        }
+
+        @SubscribeEvent
+        static void onRegisterTooltipFactories(RegisterClientTooltipComponentFactoriesEvent event) {
+            event.register(GhillieSetTooltip.class, GhillieSetTooltip.Client::new);
         }
 
         @SubscribeEvent
@@ -188,8 +230,89 @@ public class RangersWarfare {
         @SubscribeEvent
         static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
             event.registerLayerDefinition(FlameTrapModel.LAYER_LOCATION, FlameTrapModel::createBodyLayer);
+            event.registerLayerDefinition(TeslaTrapModel.LAYER_LOCATION, TeslaTrapModel::createBodyLayer);
             event.registerLayerDefinition(CatapultModel.LAYER_LOCATION, CatapultModel::createBodyLayer);
             event.registerLayerDefinition(BearTrapModel.LAYER_LOCATION, BearTrapModel::createBodyLayer);
+            event.registerLayerDefinition(GhillieHoodModel.LAYER_LOCATION, GhillieHoodModel::createBodyLayer);
+            event.registerLayerDefinition(GhillieBodyModel.LAYER_LOCATION, GhillieBodyModel::createBodyLayer);
+            event.registerLayerDefinition(GhillieLegsModel.LAYER_LOCATION, GhillieLegsModel::createBodyLayer);
+            event.registerLayerDefinition(GhillieBootsModel.LAYER_LOCATION, GhillieBootsModel::createBodyLayer);
+        }
+
+        @SubscribeEvent
+        static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+            event.registerItem(new IClientItemExtensions() {
+                private GhillieHoodModel model;
+
+                @Override
+                public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
+                        EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+                    if (equipmentSlot == EquipmentSlot.HEAD) {
+                        if (this.model == null) {
+                            this.model = new GhillieHoodModel(
+                                    Minecraft.getInstance().getEntityModels().bakeLayer(GhillieHoodModel.LAYER_LOCATION));
+                        }
+                        return this.model;
+                    }
+                    return original;
+                }
+            }, ModItems.GHILLIE_HOOD.get());
+
+            event.registerItem(new IClientItemExtensions() {
+                private GhillieBodyModel model;
+
+                @Override
+                public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
+                        EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+                    if (equipmentSlot == EquipmentSlot.CHEST) {
+                        if (this.model == null) {
+                            this.model = new GhillieBodyModel(
+                                    Minecraft.getInstance().getEntityModels().bakeLayer(GhillieBodyModel.LAYER_LOCATION));
+                        }
+                        return this.model;
+                    }
+                    return original;
+                }
+            }, ModItems.GHILLIE_SUIT.get());
+
+            event.registerItem(new IClientItemExtensions() {
+                private GhillieLegsModel model;
+
+                @Override
+                public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
+                        EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+                    if (equipmentSlot == EquipmentSlot.LEGS) {
+                        if (this.model == null) {
+                            this.model = new GhillieLegsModel(
+                                    Minecraft.getInstance().getEntityModels().bakeLayer(GhillieLegsModel.LAYER_LOCATION));
+                        }
+                        return this.model;
+                    }
+                    return original;
+                }
+            }, ModItems.GHILLIE_LEGGINGS.get());
+
+            event.registerItem(new IClientItemExtensions() {
+                private GhillieBootsModel model;
+
+                @Override
+                public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
+                        EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+                    if (equipmentSlot == EquipmentSlot.FEET) {
+                        if (this.model == null) {
+                            this.model = new GhillieBootsModel(
+                                    Minecraft.getInstance().getEntityModels().bakeLayer(GhillieBootsModel.LAYER_LOCATION));
+                        }
+                        return this.model;
+                    }
+                    return original;
+                }
+            }, ModItems.GHILLIE_BOOTS.get());
+        }
+
+        @SubscribeEvent
+        static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
+            event.registerSpriteSet(ModParticles.TESLA_ZAP.get(), TeslaZapParticle.Provider::new);
         }
     }
 }

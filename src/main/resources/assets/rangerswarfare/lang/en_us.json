@@ -9,24 +9,42 @@
   "item.rangerswarfare.catapult": "Catapult",
   "item.rangerswarfare.trap_tools": "Trap Tools",
   "item.rangerswarfare.cone_hat": "Cone Hat",
+  "item.rangerswarfare.tesla_trap": "Tesla Trap",
+  "item.rangerswarfare.ghillie_hood": "Ghillie Hood",
+  "item.rangerswarfare.ghillie_suit": "Ghillie Suit",
+  "item.rangerswarfare.ghillie_leggings": "Ghillie Leggings",
+  "item.rangerswarfare.ghillie_boots": "Ghillie Boots",
 
-  "entity.rangerswarfare.testament_arrow": "Testament Arrow Entity",
-  "entity.rangerswarfare.flame_trap": "Flame Trap Entity",
-  "entity.rangerswarfare.bear_trap": "Bear Trap Entity",
-  "entity.rangerswarfare.catapult": "Catapult Entity",
+  "death.attack.trap": "%1$s was caught in a trap",
+  "death.attack.trap.player": "%1$s was caught in a trap whilst fighting %2$s",
 
-  "block.rangerswarfare.test_block": "Test Block (Airvent)",
+  "entity.rangerswarfare.hand_crossbow_bolt": "Hand Crossbow Bolt",
+  "entity.rangerswarfare.testament_arrow": "Testament Arrow",
+  "entity.rangerswarfare.flame_trap": "Flame Trap",
+  "entity.rangerswarfare.bear_trap": "Bear Trap",
+  "entity.rangerswarfare.catapult": "Catapult",
+  "entity.rangerswarfare.tesla_trap": "Tesla Trap",
+
+  "effect.rangerswarfare.shocked": "Shocked",
+
   "block.rangerswarfare.sulphur_ore": "Sulphur Ore",
-  "block.rangerswarfare.broken_trap": "Broken Trap",
 
   "creativetab.rangerswarfare.traps": "Rangers Warfare - Traps",
 
   "gui.rangerswarfare.trap_config": "Trap Configuration",
+  "gui.rangerswarfare.trap_config.named": "Configuring Trap: %s",
   "setting.rangerswarfare.damage": "Damage",
   "setting.rangerswarfare.duration": "Duration",
   "setting.rangerswarfare.distance": "Distance",
-  "setting.rangerswarfare.height": "Height",
   "setting.rangerswarfare.maxUses": "Max Uses",
   "setting.rangerswarfare.force": "Force",
-  "setting.rangerswarfare.launchAngle": "Launch Angle"
+  "setting.rangerswarfare.launchAngle": "Launch Angle",
+  "setting.rangerswarfare.targetMode": "Target Mode",
+  "setting.rangerswarfare.attackSpeed": "Attack Speed",
+  "setting.rangerswarfare.targetCount": "Target Count",
+  "setting.rangerswarfare.range": "Range",
+
+  "target_mode.rangerswarfare.everything": "Everything",
+  "target_mode.rangerswarfare.all_except_friendlies": "All Except Owner / Team",
+  "target_mode.rangerswarfare.passive_mobs_only": "Passive Mobs Only"
 }

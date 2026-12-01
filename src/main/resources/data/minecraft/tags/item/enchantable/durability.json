@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "rangerswarfare:cone_hat"
+    {
+      "id": "rangerswarfare:cone_hat",
+      "required": false
+    },
+    "rangerswarfare:hand_crossbow",
+    "rangerswarfare:gale_force"
   ]
 }

@@ -1,7 +1,6 @@
 package net.Bruhun.rangerswarfare.entity.custom;
 
 import net.Bruhun.rangerswarfare.Config;
-import net.Bruhun.rangerswarfare.block.BrokenTrapBlock;
 import net.Bruhun.rangerswarfare.item.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -22,9 +21,9 @@ import java.util.List;
 public class CatapultEntity extends AbstractTrapEntity {
 
     private static final List<TrapSetting> SETTINGS = List.of(
-            new TrapSetting("force", 0.5, 5.0, 0.1),
+            new TrapSetting("force", 0.5, 5.0, 0.2),
             new TrapSetting("launchAngle", 5.0, 90.0, 1.0),
-            new TrapSetting("maxUses", 0.0, 100.0, 1.0));
+            new TrapSetting("maxUses", 0.0, 30.0, 1.0));
 
     private static final double FORCE_TO_VELOCITY = 1.0;
     private static final int THROW_COOLDOWN_TICKS = 20;
@@ -81,10 +80,6 @@ public class CatapultEntity extends AbstractTrapEntity {
         return new ItemStack(ModItems.CATAPULT.get());
     }
 
-    @Override
-    public BrokenTrapBlock.TrapType getTrapType() {
-        return BrokenTrapBlock.TrapType.CATAPULT;
-    }
 
     @Override
     protected void onToolShiftInteract(Player player) {

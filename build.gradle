@@ -24,7 +24,11 @@ sourceSets.main.resources {
     // Exclude common development only resources from finalized outputs
     exclude("**/*.bbmodel") // BlockBench project files
 
-    exclude("src/generated/**/.cache") // datagen cache files
+    exclude(".cache/**") // datagen cache files
+
+    // Cone hat is not being released yet. Remove these two lines to bring it back.
+    exclude("assets/rangerswarfare/models/item/cone_hat.json")
+    exclude("assets/rangerswarfare/textures/item/cone_hat.png")
 }
 
 repositories {
@@ -48,7 +52,7 @@ neoForge {
     }
 
     // This line is optional. Access Transformers are automatically detected
-    // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+    accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
 
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.

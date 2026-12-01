@@ -1,7 +1,5 @@
 package net.Bruhun.rangerswarfare.entity.custom;
 
-import net.Bruhun.rangerswarfare.block.BrokenTrapBlock;
-import net.Bruhun.rangerswarfare.block.ModBlocks;
 import net.Bruhun.rangerswarfare.item.ModItems;
 import net.Bruhun.rangerswarfare.menu.TrapConfigMenu;
 import net.minecraft.core.BlockPos;
@@ -21,8 +19,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
@@ -43,7 +41,7 @@ public abstract class AbstractTrapEntity extends Entity {
         List<TrapSetting> specs = getSettings();
         this.settings = new double[specs.size()];
         for (int i = 0; i < specs.size(); i++) {
-            this.settings[i] = getDefaultSetting(i);
+            this.settings[i] = specs.get(i).snap(getDefaultSetting(i));
         }
         this.usesRemaining = getDefaultMaxUses();
     }
@@ -57,8 +55,6 @@ public abstract class AbstractTrapEntity extends Entity {
     protected abstract int getMaxUsesIndex();
 
     public abstract ItemStack getTrapItem();
-
-    public abstract BrokenTrapBlock.TrapType getTrapType();
 
     public void setOwner(UUID ownerUUID) {
         this.ownerUUID = ownerUUID;
@@ -84,8 +80,7 @@ public abstract class AbstractTrapEntity extends Entity {
         if (index < 0 || index >= this.settings.length) {
             return;
         }
-        TrapSetting spec = getSettings().get(index);
-        this.settings[index] = Math.clamp(value, spec.min(), spec.max());
+        this.settings[index] = getSettings().get(index).snap(value);
         if (index == getMaxUsesIndex()) {
             int maxUses = (int) this.settings[index];
             this.usesRemaining = maxUses <= 0 ? -1 : maxUses;
@@ -113,8 +108,11 @@ public abstract class AbstractTrapEntity extends Entity {
     protected void exhaust() {
         Level level = this.level();
         BlockPos pos = this.blockPosition();
-        level.setBlock(pos, ModBlocks.BROKEN_TRAP.get().defaultBlockState()
-                .setValue(BrokenTrapBlock.TRAP_TYPE, this.getTrapType()), Block.UPDATE_ALL);
+        // Worn-out traps fall apart: 50% chance to salvage one iron ingot. No block is
+        // placed, so nothing standing in the trap's space can ever be overwritten.
+        if (!level.isClientSide() && this.random.nextBoolean()) {
+            this.spawnAtLocation(new ItemStack(Items.IRON_INGOT));
+        }
         level.playSound(null, pos, SoundEvents.METAL_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
         this.discard();
     }
@@ -195,8 +193,17 @@ public abstract class AbstractTrapEntity extends Entity {
         }
         if (compound.contains(TAG_SETTINGS, ListTag.TAG_LIST)) {
             ListTag list = compound.getList(TAG_SETTINGS, ListTag.TAG_DOUBLE);
+            List<TrapSetting> specs = getSettings();
             for (int i = 0; i < Math.min(list.size(), this.settings.length); i++) {
-                this.settings[i] = list.getDouble(i);
+                // Traps saved by older builds may hold values off the step or over the max.
+                this.settings[i] = specs.get(i).snap(list.getDouble(i));
+            }
+            // Keep the saved uses within the (possibly lowered) limit without refilling them.
+            int maxUses = (int) this.settings[getMaxUsesIndex()];
+            if (maxUses <= 0) {
+                this.usesRemaining = -1;
+            } else if (this.usesRemaining < 0 || this.usesRemaining > maxUses) {
+                this.usesRemaining = maxUses;
             }
         }
     }

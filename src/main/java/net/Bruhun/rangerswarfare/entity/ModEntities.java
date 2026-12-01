@@ -53,6 +53,14 @@ public class ModEntities {
                             .updateInterval(20)
                             .build("catapult"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<TeslaTrapEntity>> TESLA_TRAP =
+            ENTITIES.register("tesla_trap",
+                    () -> EntityType.Builder.<TeslaTrapEntity>of(TeslaTrapEntity::new, MobCategory.MISC)
+                            .sized(1.0F, 1.0F)
+                            .clientTrackingRange(4)
+                            .updateInterval(20)
+                            .build("tesla_trap"));
+
     public static void register(IEventBus eventBus) {
         ENTITIES.register(eventBus);
     }

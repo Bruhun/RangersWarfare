@@ -1,6 +1,6 @@
 // Generates the mod's datapack registry objects (configured features, placed
 // features, biome modifiers) as JSON. Output: data/<modid>/worldgen/... and
-// data/neoforge/biome_modifier/...
+// data/<modid>/neoforge/biome_modifier/...
 package net.Bruhun.rangerswarfare.datagen;
 
 import net.Bruhun.rangerswarfare.RangersWarfare;

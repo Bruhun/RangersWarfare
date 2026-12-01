@@ -1,8 +1,10 @@
 package net.Bruhun.rangerswarfare.entity.custom;
 
 import net.Bruhun.rangerswarfare.Config;
-import net.Bruhun.rangerswarfare.block.BrokenTrapBlock;
+import net.Bruhun.rangerswarfare.damage.ModDamageTypes;
+import net.Bruhun.rangerswarfare.entity.ModAttachments;
 import net.Bruhun.rangerswarfare.item.ModItems;
+import net.Bruhun.rangerswarfare.item.custom.GhillieSet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -10,10 +12,9 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -31,9 +32,10 @@ public class BearTrapEntity extends AbstractTrapEntity{
             SynchedEntityData.defineId(BearTrapEntity.class, EntityDataSerializers.INT);
 
     private static final List<TrapSetting> SETTINGS = List.of(
-            new TrapSetting("damage", 0.0, 50.0, 0.5),
-            new TrapSetting("duration", 0.0, 30.0, 0.5),
-            new TrapSetting("maxUses", 0.0, 1000.0, 1.0));
+            new TrapSetting("damage", 0.0, 10.0, 1.0),
+            new TrapSetting("duration", 0.0, 10.0, 0.5),
+            new TrapSetting("maxUses", 0.0, 30.0, 1.0),
+            new TrapSetting(TrapTargetMode.SETTING_KEY, 0.0, TrapTargetMode.values().length - 1, 1.0));
 
     private int activeTicksRemaining;
     private int cooldownTicksRemaining;
@@ -59,7 +61,8 @@ public class BearTrapEntity extends AbstractTrapEntity{
         return switch (index) {
             case 0 -> Config.BEAR_TRAP_DAMAGE.get();
             case 1 -> Config.BEAR_TRAP_DURATION.get();
-            default -> Config.BEAR_TRAP_MAX_USES.get();
+            case 2 -> Config.BEAR_TRAP_MAX_USES.get();
+            default -> Config.TRAP_TARGET_MODE.get();
         };
     }
 
@@ -79,10 +82,6 @@ public class BearTrapEntity extends AbstractTrapEntity{
         return new ItemStack(ModItems.BEAR_TRAP.get());
     }
 
-    @Override
-    public BrokenTrapBlock.TrapType getTrapType() {
-        return BrokenTrapBlock.TrapType.BEAR;
-    }
 
     public double getDamage() {
         return getSettingValue(0);
@@ -94,6 +93,10 @@ public class BearTrapEntity extends AbstractTrapEntity{
 
     public double getDistance() {
         return 1.0;
+    }
+
+    public TrapTargetMode getTargetMode() {
+        return TrapTargetMode.fromValue(getSettingValue(3));
     }
 
     public int getTriggerTicks() {
@@ -140,7 +143,9 @@ public class BearTrapEntity extends AbstractTrapEntity{
     private void activate(LivingEntity target) {
         this.trappedTarget = target;
         this.trappedTargetUUID = target.getUUID();
-        target.hurt(this.level().damageSources().generic(), (float) getDamage());
+        // Mark the target so nearby traps never steal it while this trap holds it.
+        target.setData(ModAttachments.TRAPPED_BY, this.getUUID());
+        target.hurt(this.level().damageSources().source(ModDamageTypes.TRAP, this), (float) getDamage());
         this.activeTicksRemaining = Math.max((int) (getDuration() * 20), 1);
         this.level().playSound(null, this.blockPosition(), SoundEvents.IRON_TRAPDOOR_CLOSE,
                 SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -148,7 +153,7 @@ public class BearTrapEntity extends AbstractTrapEntity{
 
     private void holdTarget() {
         if (this.trappedTarget == null || !this.trappedTarget.isAlive()) {
-            this.trappedTarget = null;
+            this.releaseTarget();
             return;
         }
         Vec3 holdPos = new Vec3(this.getX(), this.getY(), this.getZ());
@@ -172,16 +177,29 @@ public class BearTrapEntity extends AbstractTrapEntity{
     }
 
     private void releaseTarget() {
+        if (this.trappedTarget != null) {
+            this.trappedTarget.removeData(ModAttachments.TRAPPED_BY);
+        }
         this.trappedTarget = null;
         this.trappedTargetUUID = null;
     }
 
+    @Override
+    public void remove(Entity.RemovalReason reason) {
+        // Release on every removal path (pickup, exhaust, commands, chunk unload) so the
+        // target is never left with a stale TRAPPED_BY marker or a dangling hold.
+        this.releaseTarget();
+        super.remove(reason);
+    }
+
     private List<LivingEntity> findTargetsInRange(double radius) {
         double radiusSquared = radius * radius;
+        TrapTargetMode targetMode = getTargetMode();
         return this.level().getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(radius),
                 entity -> entity.isAlive()
-                        && (entity instanceof Mob || entity instanceof Player)
-                        && (this.getOwnerUUID() == null || !entity.getUUID().equals(this.getOwnerUUID()))
+                        && !entity.hasData(ModAttachments.TRAPPED_BY)
+                        && !GhillieSet.isTrapStealthy(entity)
+                        && targetMode.canTarget(entity, this.getOwnerUUID())
                         && entity.distanceToSqr(this) <= radiusSquared
                         && entity.hasLineOfSight(this));
     }

@@ -19,15 +19,19 @@ public class ModCreativeModeTabs {
                             .displayItems((itemDisplayParameters, output) -> {
                             output.accept(ModItems.TESTAMENT);
                             output.accept(ModItems.SULPHUR);
-                            output.accept(ModItems.TEST_BLOCK_ITEM);
                             output.accept(ModItems.SULPHUR_ORE_ITEM);
                             output.accept(ModItems.HAND_CROSSBOW);
                             output.accept(ModItems.GALE_FORCE);
                             output.accept(ModItems.FLAME_TRAP);
                             output.accept(ModItems.CATAPULT);
                             output.accept(ModItems.BEAR_TRAP);
+                            output.accept(ModItems.TESLA_TRAP);
                             output.accept(ModItems.TRAP_TOOLS);
-                            output.accept(ModItems.CONE_HAT);
+//                            output.accept(ModItems.CONE_HAT);
+                            output.accept(ModItems.GHILLIE_HOOD);
+                            output.accept(ModItems.GHILLIE_SUIT);
+                            output.accept(ModItems.GHILLIE_LEGGINGS);
+                            output.accept(ModItems.GHILLIE_BOOTS);
                             }).build());
     }
 

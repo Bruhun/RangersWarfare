@@ -11,7 +11,9 @@ public final class GaleForceClientHooks {
     }
 
     public static void onGaleForceShoot(LivingEntity shooter) {
-        if (shooter instanceof LocalPlayer player) {
+        // Sent before the use-item packet; the server saves it and dashes when it fires the shot.
+        // It also refuses mid-air dashes, so skip the packet when not on the ground.
+        if (shooter instanceof LocalPlayer player && player.onGround()) {
             PacketDistributor.sendToServer(new GaleForceDashPayload(
                     player.input.leftImpulse, player.input.forwardImpulse));
         }
