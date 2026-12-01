@@ -16,10 +16,13 @@ public class CatapultItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (!TrapPlacement.canPlace(context)) {
+            return InteractionResult.FAIL;
+        }
         if (!context.getLevel().isClientSide()) {
             CatapultEntity catapult = new CatapultEntity(ModEntities.CATAPULT.get(), context.getLevel());
 
-            BlockPos placePos = context.getClickedPos().relative(context.getClickedFace());
+            BlockPos placePos = TrapPlacement.getPlacePos(context);
 
             catapult.setPos(placePos.getX() + 0.5D, placePos.getY(), placePos.getZ() + 0.5D);
 

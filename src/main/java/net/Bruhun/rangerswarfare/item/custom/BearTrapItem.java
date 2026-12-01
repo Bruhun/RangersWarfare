@@ -16,10 +16,13 @@ public class BearTrapItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (!TrapPlacement.canPlace(context)) {
+            return InteractionResult.FAIL;
+        }
         if (!context.getLevel().isClientSide()) {
             BearTrapEntity bearTrap = new BearTrapEntity(ModEntities.BEAR_TRAP.get(), context.getLevel());
 
-            BlockPos placePos = context.getClickedPos().relative(context.getClickedFace());
+            BlockPos placePos = TrapPlacement.getPlacePos(context);
 
             bearTrap.setPos(placePos.getX() + 0.5D, placePos.getY(), placePos.getZ() + 0.5D);
 

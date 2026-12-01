@@ -4,6 +4,7 @@ import net.Bruhun.rangerswarfare.Config;
 import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltEntity;
 import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowEntity;
 import net.Bruhun.rangerswarfare.item.ModItems;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
@@ -22,6 +24,18 @@ import java.util.List;
 public class HandCrossbowItem extends CrossbowItem {
     public HandCrossbowItem(Properties properties) {
         super(properties);
+    }
+
+    /** Keeps Quick Charge out of the enchanting table. */
+    @Override
+    public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+        return !QuickChargeBlocker.isQuickCharge(enchantment) && super.isPrimaryItemFor(stack, enchantment);
+    }
+
+    /** Refuses any book with Quick Charge on it, even if it has other enchantments too. */
+    @Override
+    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
+        return !QuickChargeBlocker.hasQuickCharge(book) && super.isBookEnchantable(stack, book);
     }
 
     @Override

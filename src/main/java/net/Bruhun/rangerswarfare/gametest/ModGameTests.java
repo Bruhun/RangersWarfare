@@ -35,6 +35,15 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -699,6 +708,94 @@ public final class ModGameTests {
             helper.assertTrue(new ItemStack(Items.IRON_HELMET).is(tag), tag.location() + " should still load");
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "catapult_pad")
+    public static void quickChargeIsBlockedOnModCrossbows(GameTestHelper helper) {
+        ServerPlayer player = FakePlayerFactory.get(helper.getLevel(),
+                new GameProfile(UUID.nameUUIDFromBytes("quick_charge".getBytes()), "quick_charge"));
+        var lookup = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+        Holder<Enchantment> quickCharge = lookup.getOrThrow(Enchantments.QUICK_CHARGE);
+        Holder<Enchantment> piercing = lookup.getOrThrow(Enchantments.PIERCING);
+        Holder<Enchantment> multishot = lookup.getOrThrow(Enchantments.MULTISHOT);
+        Holder<Enchantment> unbreaking = lookup.getOrThrow(Enchantments.UNBREAKING);
+
+        for (Item crossbow : List.of(ModItems.HAND_CROSSBOW.get(), ModItems.GALE_FORCE.get())) {
+            ItemStack stack = new ItemStack(crossbow);
+            helper.assertTrue(!stack.isPrimaryItemFor(quickCharge), crossbow + ": table must not offer Quick Charge");
+            helper.assertTrue(stack.isPrimaryItemFor(piercing) && stack.isPrimaryItemFor(multishot)
+                    && stack.isPrimaryItemFor(unbreaking), crossbow + ": table should offer other enchantments");
+
+            for (boolean creative : new boolean[] {false, true}) {
+                player.getAbilities().instabuild = creative;
+                helper.assertTrue(anvilResult(player, stack, quickCharge).isEmpty(),
+                        crossbow + ": anvil must refuse Quick Charge, creative=" + creative);
+                helper.assertTrue(anvilResult(player, stack, quickCharge, unbreaking).isEmpty(),
+                        crossbow + ": anvil must refuse mixed Quick Charge books, creative=" + creative);
+                helper.assertTrue(anvilResult(player, stack, piercing).getEnchantmentLevel(piercing) == 1,
+                        crossbow + ": anvil should accept Piercing, creative=" + creative);
+            }
+        }
+        player.getAbilities().instabuild = false;
+        ItemStack vanilla = anvilResult(player, new ItemStack(Items.CROSSBOW), quickCharge);
+        helper.assertTrue(vanilla.getEnchantmentLevel(quickCharge) == 1, "Vanilla crossbows must keep Quick Charge");
+        helper.succeed();
+    }
+
+    @SafeVarargs
+    private static ItemStack anvilResult(ServerPlayer player, ItemStack item, Holder<Enchantment>... enchantments) {
+        ItemStack book = new ItemStack(Items.ENCHANTED_BOOK);
+        for (Holder<Enchantment> enchantment : enchantments) {
+            book.enchant(enchantment, 1);
+        }
+        AnvilMenu menu = new AnvilMenu(0, player.getInventory());
+        menu.getSlot(AnvilMenu.INPUT_SLOT).set(item.copy());
+        menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).set(book);
+        return menu.getSlot(AnvilMenu.RESULT_SLOT).getItem();
+    }
+
+    @GameTest(template = "catapult_pad")
+    public static void trapsCannotBePlacedInsideBlocks(GameTestHelper helper) {
+        ServerPlayer player = FakePlayerFactory.get(helper.getLevel(),
+                new GameProfile(UUID.nameUUIDFromBytes("trap_placement".getBytes()), "trap_placement"));
+        player.getAbilities().instabuild = false;
+        helper.setBlock(CATAPULT_POS.below(), Blocks.GRASS_BLOCK);
+
+        for (Item trap : List.of(ModItems.FLAME_TRAP.get(), ModItems.BEAR_TRAP.get(),
+                ModItems.CATAPULT.get(), ModItems.TESLA_TRAP.get())) {
+            for (Block blocked : List.of(Blocks.STONE, Blocks.CHEST, Blocks.TORCH, Blocks.RAIL)) {
+                assertTrapPlacement(helper, player, trap, blocked, false);
+            }
+            for (Block free : List.of(Blocks.AIR, Blocks.SHORT_GRASS, Blocks.WATER)) {
+                assertTrapPlacement(helper, player, trap, free, true);
+            }
+        }
+        // A trap on top of a fence is not inside it, even though fences are 1.5 blocks tall.
+        helper.setBlock(CATAPULT_POS.below(), Blocks.OAK_FENCE);
+        assertTrapPlacement(helper, player, ModItems.BEAR_TRAP.get(), Blocks.AIR, true);
+        helper.succeed();
+    }
+
+    /** Uses a trap on the block below {@code CATAPULT_POS} while the given block fills that space. */
+    private static void assertTrapPlacement(GameTestHelper helper, ServerPlayer player, Item trap, Block inSpace,
+            boolean allowed) {
+        helper.setBlock(CATAPULT_POS, inSpace);
+        helper.assertBlockPresent(inSpace, CATAPULT_POS);
+        ItemStack stack = new ItemStack(trap, 2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos clicked = helper.absolutePos(CATAPULT_POS.below());
+        InteractionResult result = trap.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(clicked), Direction.UP, clicked, false)));
+
+        List<AbstractTrapEntity> placed = helper.getLevel().getEntitiesOfClass(AbstractTrapEntity.class,
+                new AABB(helper.absolutePos(CATAPULT_POS)));
+        placed.forEach(AbstractTrapEntity::discard);
+        helper.setBlock(CATAPULT_POS, Blocks.AIR);
+
+        String message = trap + " in " + inSpace + ", allowed=" + allowed;
+        helper.assertTrue(result.consumesAction() == allowed, message + ": wrong result " + result);
+        helper.assertTrue(placed.size() == (allowed ? 1 : 0), message + ": placed " + placed.size());
+        helper.assertTrue(stack.getCount() == (allowed ? 1 : 2), message + ": items left " + stack.getCount());
     }
 
     private static void assertCrafts(GameTestHelper helper, int width, int height, Item expected, int count,

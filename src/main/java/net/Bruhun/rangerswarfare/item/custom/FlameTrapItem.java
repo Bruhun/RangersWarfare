@@ -16,10 +16,13 @@ public class FlameTrapItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (!TrapPlacement.canPlace(context)) {
+            return InteractionResult.FAIL;
+        }
         if (!context.getLevel().isClientSide()) {
             FlameTrapEntity flameTrap = new FlameTrapEntity(ModEntities.FLAME_TRAP.get(), context.getLevel());
 
-            BlockPos placePos = context.getClickedPos().relative(context.getClickedFace());
+            BlockPos placePos = TrapPlacement.getPlacePos(context);
 
             flameTrap.setPos(placePos.getX() + 0.5D, placePos.getY(), placePos.getZ() + 0.5D);
 

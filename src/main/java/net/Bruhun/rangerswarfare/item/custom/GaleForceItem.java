@@ -6,6 +6,7 @@ import net.Bruhun.rangerswarfare.entity.custom.HandCrossbowBoltEntity;
 import net.Bruhun.rangerswarfare.entity.custom.TestamentArrowEntity;
 import net.Bruhun.rangerswarfare.item.ModItems;
 import net.Bruhun.rangerswarfare.network.GaleForceDashPayload;
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -17,6 +18,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -30,6 +32,18 @@ public class GaleForceItem extends CrossbowItem {
 
     public GaleForceItem(Properties properties){
         super(properties);
+    }
+
+    /** Keeps Quick Charge out of the enchanting table. */
+    @Override
+    public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+        return !QuickChargeBlocker.isQuickCharge(enchantment) && super.isPrimaryItemFor(stack, enchantment);
+    }
+
+    /** Refuses any book with Quick Charge on it, even if it has other enchantments too. */
+    @Override
+    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
+        return !QuickChargeBlocker.hasQuickCharge(book) && super.isBookEnchantable(stack, book);
     }
 
     @Override

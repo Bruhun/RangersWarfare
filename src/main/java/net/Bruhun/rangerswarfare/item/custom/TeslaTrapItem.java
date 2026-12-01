@@ -16,10 +16,13 @@ public class TeslaTrapItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (!TrapPlacement.canPlace(context)) {
+            return InteractionResult.FAIL;
+        }
         if (!context.getLevel().isClientSide()) {
             TeslaTrapEntity teslaTrap = new TeslaTrapEntity(ModEntities.TESLA_TRAP.get(), context.getLevel());
 
-            BlockPos placePos = context.getClickedPos().relative(context.getClickedFace());
+            BlockPos placePos = TrapPlacement.getPlacePos(context);
 
             teslaTrap.setPos(placePos.getX() + 0.5D, placePos.getY(), placePos.getZ() + 0.5D);
 
