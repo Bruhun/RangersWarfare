@@ -12,7 +12,7 @@ For multiplayer, install the mod on both the server and every player's game.
 ## Installation
 
 1. Install NeoForge for Minecraft 1.21.
-2. Put the Rangers Warfare `.jar` file in your `mods` folder.
+2. Put the Rangers Warfare .jar file in your `mods` folder.
 3. Start the game.
 
 ## What it adds
