@@ -41,3 +41,6 @@ repo/
 
 todo.md
 teslatraptodo.md
+
+# Local AI tool settings (contain personal paths)
+opencode.json
