@@ -220,4 +220,9 @@ public abstract class AbstractTrapEntity extends Entity {
         }
         compound.put(TAG_SETTINGS, list);
     }
+
+    /** Called by TrapConfigMenu's remove button (server side only). Same as sneak + right-click. */
+    public void pickUpFromMenu(Player player) {
+        this.pickup(player);
+    }
 }

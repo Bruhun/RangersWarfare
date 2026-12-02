@@ -1,12 +1,14 @@
 package net.Bruhun.rangerswarfare.client.screen;
 
 import net.Bruhun.rangerswarfare.entity.custom.AbstractTrapEntity;
+import net.Bruhun.rangerswarfare.entity.custom.CatapultEntity;
 import net.Bruhun.rangerswarfare.entity.custom.TrapSetting;
 import net.Bruhun.rangerswarfare.entity.custom.TrapTargetMode;
 import net.Bruhun.rangerswarfare.menu.TrapConfigMenu;
 import net.Bruhun.rangerswarfare.network.TrapSettingPayload;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -45,6 +47,16 @@ public class TrapConfigScreen extends AbstractContainerScreen<TrapConfigMenu> {
                     this.leftPos + 10, y, this.imageWidth - 20, 20,
                     this.menu.getEntityId(), i, spec, this.menu.getSettingRaw(i)));
             y += 24;
+        }
+        // Shift+RightClicking on a catapult changes its direction, so it gets a remove button here. The server
+        // checks ownership, distance and that the catapult still exists (TrapConfigMenu).
+        if (this.getTrap() instanceof CatapultEntity) {
+            this.addRenderableWidget(Button.builder(
+                            Component.translatable("gui.rangerswarfare.trap_config.remove"),
+                            button -> this.minecraft.gameMode.handleInventoryButtonClick(
+                                    this.menu.containerId, TrapConfigMenu.BUTTON_REMOVE))
+                    .bounds(this.leftPos + 10, y + 4, this.imageWidth - 20, 20)
+                    .build());
         }
     }
 

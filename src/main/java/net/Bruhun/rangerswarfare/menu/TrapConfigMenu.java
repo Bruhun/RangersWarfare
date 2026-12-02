@@ -11,6 +11,7 @@ public class TrapConfigMenu extends AbstractContainerMenu {
 
     public static final int MAX_SETTINGS = 6;
     public static final int DATA_ENTITY_ID = 0;
+    public static final int BUTTON_REMOVE = 0;
 
     private final AbstractTrapEntity trap;
     private final int[] clientValues = new int[1 + MAX_SETTINGS];
@@ -92,5 +93,15 @@ public class TrapConfigMenu extends AbstractContainerMenu {
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         return ItemStack.EMPTY;
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id != BUTTON_REMOVE || this.trap == null || !this.trap.isOwner(player)) {
+            return false;
+        }
+        this.trap.pickUpFromMenu(player);
+        player.closeContainer();
+        return true;
     }
 }

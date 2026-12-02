@@ -15,6 +15,7 @@ import net.Bruhun.rangerswarfare.entity.custom.TrapSetting;
 import net.Bruhun.rangerswarfare.entity.custom.TrapTargetMode;
 import net.Bruhun.rangerswarfare.item.ModItems;
 import net.Bruhun.rangerswarfare.item.custom.GhillieSet;
+import net.Bruhun.rangerswarfare.menu.TrapConfigMenu;
 import net.Bruhun.rangerswarfare.worldgen.ModBiomeModifiers;
 import net.Bruhun.rangerswarfare.worldgen.ModConfiguredFeatures;
 import net.Bruhun.rangerswarfare.worldgen.ModPlacedFeatures;
@@ -788,6 +789,38 @@ public final class ModGameTests {
         menu.getSlot(AnvilMenu.INPUT_SLOT).set(item.copy());
         menu.getSlot(AnvilMenu.ADDITIONAL_SLOT).set(book);
         return menu.getSlot(AnvilMenu.RESULT_SLOT).getItem();
+    }
+
+    @GameTest(template = "catapult_pad")
+    public static void catapultRemoveButtonOnlyWorksForOwnerOnce(GameTestHelper helper) {
+        ServerPlayer owner = FakePlayerFactory.get(helper.getLevel(),
+                new GameProfile(UUID.nameUUIDFromBytes("catapult_owner".getBytes()), "catapult_owner"));
+        ServerPlayer stranger = FakePlayerFactory.get(helper.getLevel(),
+                new GameProfile(UUID.nameUUIDFromBytes("catapult_stranger".getBytes()), "catapult_stranger"));
+        owner.getInventory().clearContent();
+        stranger.getInventory().clearContent();
+        CatapultEntity catapult = helper.spawn(ModEntities.CATAPULT.get(), CATAPULT_POS);
+        catapult.setOwner(owner.getUUID());
+        // The same server-side menu that Trap Tools opens.
+        TrapConfigMenu menu = new TrapConfigMenu(0, catapult);
+
+        helper.assertTrue(!menu.clickMenuButton(stranger, TrapConfigMenu.BUTTON_REMOVE),
+                "Someone else must not be able to remove the catapult");
+        helper.assertTrue(catapult.isAlive() && stranger.getInventory().countItem(ModItems.CATAPULT.get()) == 0,
+                "The catapult should still be there after a stranger's click");
+        helper.assertTrue(!menu.clickMenuButton(owner, TrapConfigMenu.BUTTON_REMOVE + 1),
+                "Other button numbers must do nothing");
+
+        helper.assertTrue(menu.clickMenuButton(owner, TrapConfigMenu.BUTTON_REMOVE),
+                "The owner's click should remove the catapult");
+        helper.assertTrue(catapult.isRemoved(), "The catapult should be gone");
+        helper.assertTrue(owner.getInventory().countItem(ModItems.CATAPULT.get()) == 1,
+                "The owner should get exactly one catapult back");
+
+        // Minecraft only passes a click on when stillValid is true, so a second click
+        // (or a faked one) after removal can't give another catapult.
+        helper.assertTrue(!menu.stillValid(owner), "The menu must stop working once the catapult is gone");
+        helper.succeed();
     }
 
     @GameTest(template = "catapult_pad")
