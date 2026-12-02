@@ -43,6 +43,14 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
         trapRecipe(recipeOutput, ModItems.CATAPULT.get(), Items.HEAVY_WEIGHTED_PRESSURE_PLATE);
         trapRecipe(recipeOutput, ModItems.BEAR_TRAP.get(), Items.IRON_BARS);
 
+        // The shears keep this from clashing with the bear trap recipe (iron bars + iron ingot).
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.TRAP_TOOLS.get())
+                .requires(Items.SHEARS)
+                .requires(Items.IRON_BARS)
+                .requires(Items.IRON_INGOT)
+                .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                .save(recipeOutput);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, ModItems.TESTAMENT.get(), 4)
                 .requires(Items.ARROW)
                 .requires(Items.GUNPOWDER)

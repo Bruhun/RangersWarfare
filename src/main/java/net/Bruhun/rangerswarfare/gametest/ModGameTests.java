@@ -44,6 +44,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -675,6 +677,40 @@ public final class ModGameTests {
         assertCrafts(helper, 3, 3, ModItems.GHILLIE_LEGGINGS.get(), 1,
                 oak, cherry, oak, oak, none, cherry, oak, none, oak);
         assertCrafts(helper, 3, 2, ModItems.GHILLIE_BOOTS.get(), 1, oak, none, cherry, cherry, none, oak);
+
+        // Shapeless recipes, with the ingredients in the opposite order to the recipe files.
+        ItemStack iron = new ItemStack(Items.IRON_INGOT);
+        assertCrafts(helper, 2, 1, ModItems.FLAME_TRAP.get(), 1, iron, new ItemStack(Items.FLINT_AND_STEEL));
+        assertCrafts(helper, 2, 1, ModItems.BEAR_TRAP.get(), 1, iron, new ItemStack(Items.IRON_BARS));
+        assertCrafts(helper, 2, 1, ModItems.CATAPULT.get(), 1, iron, new ItemStack(Items.HEAVY_WEIGHTED_PRESSURE_PLATE));
+        assertCrafts(helper, 2, 1, ModItems.TESLA_TRAP.get(), 1, iron, new ItemStack(Items.LIGHTNING_ROD));
+        assertCrafts(helper, 3, 1, ModItems.TRAP_TOOLS.get(), 1,
+                iron, new ItemStack(Items.IRON_BARS), new ItemStack(Items.SHEARS));
+        ItemStack sulphur = new ItemStack(ModItems.SULPHUR.get());
+        assertCrafts(helper, 3, 1, Items.GUNPOWDER, 3, new ItemStack(Items.CHARCOAL), sulphur, sulphur);
+        helper.succeed();
+    }
+
+    @GameTest(template = "catapult_pad")
+    public static void tippedTestamentRecipeWorks(GameTestHelper helper) {
+        ItemStack testament = new ItemStack(ModItems.TESTAMENT.get());
+        // Normal drinkable potions are accepted too (unlike vanilla tipped arrows, which need lingering).
+        for (Item potionItem : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION)) {
+            ItemStack potion = PotionContents.createItemStack(potionItem, Potions.REGENERATION);
+            ItemStack result = craft(helper, 3, 3, testament, testament, testament, testament, potion,
+                    testament, testament, testament, testament);
+            helper.assertTrue(result.is(ModItems.TESTAMENT.get()) && result.getCount() == 8,
+                    potionItem + ": expected 8 Testament but crafted " + result);
+            helper.assertTrue(result.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
+                    .is(Potions.REGENERATION), potionItem + ": the Testament should keep the potion");
+        }
+
+        ItemStack water = PotionContents.createItemStack(Items.POTION, Potions.WATER);
+        helper.assertTrue(craft(helper, 3, 3, testament, testament, testament, testament, water,
+                testament, testament, testament, testament).isEmpty(), "Water bottles must not tip Testament");
+        helper.assertTrue(craft(helper, 3, 3, testament, testament, testament, testament,
+                PotionContents.createItemStack(Items.POTION, Potions.REGENERATION),
+                testament, testament, testament, ItemStack.EMPTY).isEmpty(), "Every slot needs a Testament");
         helper.succeed();
     }
 
@@ -798,13 +834,18 @@ public final class ModGameTests {
         helper.assertTrue(stack.getCount() == (allowed ? 1 : 2), message + ": items left " + stack.getCount());
     }
 
-    private static void assertCrafts(GameTestHelper helper, int width, int height, Item expected, int count,
-            ItemStack... grid) {
+    /** Crafts with the real recipe list, like a crafting table. Empty if nothing matches. */
+    private static ItemStack craft(GameTestHelper helper, int width, int height, ItemStack... grid) {
         CraftingInput input = CraftingInput.of(width, height, List.of(grid));
-        ItemStack result = helper.getLevel().getRecipeManager()
+        return helper.getLevel().getRecipeManager()
                 .getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel())
                 .map(recipe -> recipe.value().assemble(input, helper.getLevel().registryAccess()))
                 .orElse(ItemStack.EMPTY);
+    }
+
+    private static void assertCrafts(GameTestHelper helper, int width, int height, Item expected, int count,
+            ItemStack... grid) {
+        ItemStack result = craft(helper, width, height, grid);
         helper.assertTrue(result.is(expected) && result.getCount() == count,
                 "Expected " + count + " " + expected + " but crafted " + result);
     }
