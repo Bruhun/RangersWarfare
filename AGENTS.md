@@ -5,7 +5,7 @@ Guidance for working on this codebase.
 ## Project overview
 
 - **Mod:** Rangers Warfare (`modid = rangerswarfare`) — ranged/strategic combat mod: crossbows, arrows, and deployable traps.
-- **Stack:** Minecraft **1.21**, **NeoForge 21.0.167**, Parchment mappings (2024.11.10), Java 21, ModDevGradle 2.0.143.
+- **Stack:** Minecraft **1.21.1**, **NeoForge 21.1.268**, Parchment mappings (2024.11.17), Java 21, ModDevGradle 2.0.143.
 - **Root package:** `net.Bruhun.rangerswarfare`.
 - **Build/run:** `.\gradlew.bat build` (compile+jar), `.\gradlew.bat runClient` (dev client), `.\gradlew.bat runGameTestServer` (game tests), `.\gradlew.bat runData` (datagen). Run from the repo root.
 - **Tunable values:** every config value, GUI slider range, worldgen number, and data map entry must be documented in `documentation.md` at the repo root. Update it whenever you add or change one of these.
@@ -85,7 +85,7 @@ Resources live in `src/main/resources/assets/rangerswarfare/` (textures, models,
 - Charge pad color = **vertex tint** (red→green HSV lerp) multiplied over the texture; keep the pad's texture region light/desaturated.
 - Whole-model orientation: `Axis.YP.rotationDegrees(getYRot() - 90)` maps the +X arm onto the entity yaw; renderer applies `scale(-1,-1,1)` first, which mirrors Z rotations (flip signs when tuning `PULL_BACK_DEGREES`/`ARM_START_OFFSET_DEGREES`).
 
-## MC 1.21 / NeoForge 21.0 gotchas (already fixed here — do not reintroduce)
+## MC 1.21.x / NeoForge 21.x gotchas (already fixed here — do not reintroduce)
 
 - `Entity.level` is private → always `this.level()`.
 - `SoundEvents.UI_BUTTON_CLICK` is a `Holder.Reference<SoundEvent>` → pass `.value()`.

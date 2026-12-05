@@ -38,6 +38,8 @@ repositories {
         url = 'https://maven.blamejared.com/'
         content {
             includeGroup 'mezz.jei'
+            // JEI for 1.21.1 depends on mezz's config library, hosted on the same maven.
+            includeGroup 'net.mezzdev.config'
         }
     }
 }

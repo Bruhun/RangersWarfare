@@ -4,8 +4,8 @@ A Minecraft mod that adds new arrows, crossbows, and traps to make ranged and st
 
 ## Requirements
 
-- Minecraft 1.21
-- NeoForge 21.0.167 or a later 21.0 version
+- Minecraft 1.21.1
+- NeoForge 21.1.268 or a later 21.1 version
 
 For multiplayer, install the mod on both the server and every player's game.
 
