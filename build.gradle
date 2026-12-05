@@ -14,7 +14,10 @@ tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
 
-version = mod_version
+// The Minecraft version goes into the version (and so the jar name), e.g.
+// rangerswarfare-1.0.1+mc1.21.jar, so builds for different MC versions can't be mixed up.
+// mods.toml still uses plain mod_version.
+version = "${mod_version}+mc${minecraft_version}"
 group = mod_group_id
 
 sourceSets.main.resources {
