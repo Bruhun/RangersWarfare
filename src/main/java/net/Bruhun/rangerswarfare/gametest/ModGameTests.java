@@ -23,6 +23,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.Bruhun.rangerswarfare.network.GaleForceDashPayload;
 import com.mojang.authlib.GameProfile;
+import net.minecraft.world.item.ArmorItem;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.Bruhun.rangerswarfare.Config;
 import net.minecraft.core.component.DataComponents;
@@ -87,6 +88,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @GameTestHolder(RangersWarfare.MODID)
@@ -748,6 +750,28 @@ public final class ModGameTests {
                 ItemTags.DURABILITY_ENCHANTABLE, ItemTags.VANISHING_ENCHANTABLE)) {
             helper.assertTrue(new ItemStack(Items.IRON_HELMET).is(tag), tag.location() + " should still load");
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "catapult_pad")
+    public static void ghilliePiecesGiveFractionalArmor(GameTestHelper helper) {
+        // Expected armor points per piece: hood 0.5, suit 1, leggings 1, boots 0.5.
+        Map<Item, Double> expected = Map.of(
+                ModItems.GHILLIE_HOOD.get(), 0.5,
+                ModItems.GHILLIE_SUIT.get(), 1.0,
+                ModItems.GHILLIE_LEGGINGS.get(), 1.0,
+                ModItems.GHILLIE_BOOTS.get(), 0.5);
+        expected.forEach((piece, armor) -> {
+            ItemStack stack = new ItemStack(piece);
+            EquipmentSlot slot = ((ArmorItem) piece).getEquipmentSlot();
+            double[] total = {0};
+            stack.forEachModifier(slot, (attribute, modifier) -> {
+                if (attribute.is(Attributes.ARMOR)) {
+                    total[0] += modifier.amount();
+                }
+            });
+            helper.assertTrue(total[0] == armor, piece + " should give " + armor + " armor, got " + total[0]);
+        });
         helper.succeed();
     }
 

@@ -88,25 +88,30 @@ public class ModItems {
 
     // Ghillie set: all four pieces use custom 3D oak-leaf armor models.
     // Durability multiplier 1 gives the lowest armor durability the game allows (11/16/15/13).
+    // Armor points 0.5/1/1/0.5 (3 for the full set) come from createAttributes, not the chain material.
     public static final DeferredItem<ArmorItem> GHILLIE_HOOD =
             ITEMS.register("ghillie_hood",
                     () -> new GhillieArmorItem(ArmorMaterials.CHAIN, ArmorItem.Type.HELMET,
-                            new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(1))));
+                            new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(1))
+                                    .attributes(GhillieArmorItem.createAttributes(ArmorItem.Type.HELMET, 0.5))));
 
     public static final DeferredItem<ArmorItem> GHILLIE_SUIT =
             ITEMS.register("ghillie_suit",
                     () -> new GhillieArmorItem(ArmorMaterials.CHAIN, ArmorItem.Type.CHESTPLATE,
-                            new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(1))));
+                            new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(1))
+                                    .attributes(GhillieArmorItem.createAttributes(ArmorItem.Type.CHESTPLATE, 1.0))));
 
     public static final DeferredItem<ArmorItem> GHILLIE_LEGGINGS =
             ITEMS.register("ghillie_leggings",
                     () -> new GhillieArmorItem(ArmorMaterials.CHAIN, ArmorItem.Type.LEGGINGS,
-                            new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(1))));
+                            new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(1))
+                                    .attributes(GhillieArmorItem.createAttributes(ArmorItem.Type.LEGGINGS, 1.0))));
 
     public static final DeferredItem<ArmorItem> GHILLIE_BOOTS =
             ITEMS.register("ghillie_boots",
                     () -> new GhillieArmorItem(ArmorMaterials.CHAIN, ArmorItem.Type.BOOTS,
-                            new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(1))));
+                            new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(1))
+                                    .attributes(GhillieArmorItem.createAttributes(ArmorItem.Type.BOOTS, 0.5))));
 
 
     public static void register(IEventBus eventBus) {

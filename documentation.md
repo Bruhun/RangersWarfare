@@ -216,6 +216,7 @@ Not configurable yet; listed for visibility. Move them to `Config.java` if tunin
 | GaleForce draw time | `galeForceChargeTicks` config, default `8` ticks | `Config.GALEFORCE_CHARGE_TICKS` |
 | GaleForce release margin | `+3` ticks (vanilla release window) | `GaleForceItem.getUseDuration` |
 | Ghillie durability multiplier | `1` (`ArmorItem.Type#getDurability(1)`) | Lowest the game allows: hood 11, suit 16, leggings 15, boots 13 |
+| Ghillie armor points | hood `0.5`, suit `1`, leggings `1`, boots `0.5` (full set `3`) | `GhillieArmorItem.createAttributes` in `ModItems`; overrides the chainmail material's defense. Vanilla floors the total for damage (`LivingEntity.getArmorValue`), so e.g. hood alone protects like 0 |
 | Ghillie placeholder material | vanilla chainmail | `ArmorMaterials.CHAIN` in `ModItems`; swap to a custom material + oak-leaf textures later |
 | Ghillie sound suffixes | `.step`, `fall`, `swim`, `splash` | Registry-path suffix matching in `GhillieSet.shouldSilenceSound`, plus `#rangerswarfare:silent_for_ghillie` as the datapack extension point |
 | Ghillie translucency render path | translucent render type + alpha-masked vertex consumer | `GhilliePlayerRenderer`; armor-layer cutout types are swapped for `entityTranslucent` |
