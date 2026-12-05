@@ -1,11 +1,14 @@
 package net.Bruhun.rangerswarfare.item.custom;
 
 import net.Bruhun.rangerswarfare.Config;
+import net.Bruhun.rangerswarfare.RangersWarfare;
 import net.Bruhun.rangerswarfare.tags.ModTags;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -17,6 +20,20 @@ import org.jetbrains.annotations.Nullable;
  * <p>Safe on both sides: armor contents are synced to clients.</p>
  */
 public final class GhillieSet {
+
+    /** Id of the full-set movement speed modifier (see {@code ModEvents#onPlayerTick}). */
+    public static final ResourceLocation SPEED_MODIFIER_ID =
+            ResourceLocation.fromNamespaceAndPath(RangersWarfare.MODID, "ghillie_speed");
+
+    /**
+     * Full-set speed bonus, e.g. 15 in the config becomes +15% of base speed. Built on demand
+     * (not a static final) because SERVER config values can't be read before a world loads.
+     */
+    public static AttributeModifier speedModifier() {
+        return new AttributeModifier(SPEED_MODIFIER_ID,
+                Config.GHILLIE_SPEED_BOOST.get() / 100.0,
+                AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+    }
 
     private GhillieSet() {
     }
@@ -41,6 +58,12 @@ public final class GhillieSet {
         return countWornPieces(entity) >= Config.GHILLIE_FULL_SET_PIECES.get();
     }
 
+    /** Full set + {@code ghillieTrapImmunity} config (off by default): trap damage is ignored. */
+    public static boolean isTrapImmune(LivingEntity entity) {
+        return Config.GHILLIE_TRAP_IMMUNITY.get() && isFullSet(entity);
+    }
+
+
     /**
      * Whether a sound played at the given entity should be silenced by the ghillie set.
      * Silences footstep/fall/swim/splash sounds (matched by registry path suffix, which
@@ -63,4 +86,5 @@ public final class GhillieSet {
                 || path.endsWith("swim")
                 || path.endsWith("splash");
     }
+
 }

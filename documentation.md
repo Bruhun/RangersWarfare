@@ -95,7 +95,9 @@ plays at the zap.
 | Key | Type | Default | Range | Notes |
 | --- | --- | --- | --- | --- |
 | `ghillieStealthPieces` | int | `2` | `1..4` | Worn pieces needed for trap detection stealth. The catapult ignores this |
-| `ghillieFullSetPieces` | int | `4` | `1..4` | Worn pieces needed for the full set bonus (trap damage immunity, hidden nametag, silenced footsteps/fall/swim, translucency) |
+| `ghillieFullSetPieces` | int | `4` | `1..4` | Worn pieces needed for the full set bonus (speed boost, hidden nametag, silenced footsteps/fall/swim, translucency; trap immunity if enabled) |
+| `ghillieSpeedBoost` | int | `15` | `0..100` | Full-set move speed bonus in % of base speed, paused while hurt |
+| `ghillieTrapImmunity` | boolean | `false` | — | Full-set wearers ignore trap damage |
 | `ghillieTranslucency` | double | `0.6` | `0.0..1.0` | Opacity of the player model while wearing the full set (`1.0` = opaque) |
 | `ghillieHideNametag` | boolean | `true` | — | Hide the nametag above full-set wearers |
 | `ghillieSilenceSounds` | boolean | `true` | — | Silence footstep/fall/swim/splash sounds from full-set wearers |
@@ -105,7 +107,8 @@ Set behavior (all checks count worn items in `#rangerswarfare:ghillie_pieces`):
 - **2+ pieces:** flame/bear/tesla traps don't *detect* the wearer (no triggering, no charging).
   They still take collateral damage from a trap that is already active (e.g. walking into a
   burning flame trap or a tesla volley aimed at someone else). The catapult ignores this tier.
-- **4 pieces:** full set — immune to trap damage (`#rangerswarfare:trap_damage`), nametag
+- **4 pieces:** full set — +15% move speed (paused while hurt), trap damage immunity only if
+  `ghillieTrapImmunity` is on (`#rangerswarfare:trap_damage`), nametag
   hidden for all viewers, footsteps/fall/swim/splash sounds silenced for all listeners, and
   the player model renders translucent. The catapult still charges and throws full-set
   wearers (nothing hides from the catapult).

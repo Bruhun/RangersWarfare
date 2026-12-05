@@ -458,6 +458,9 @@ public final class ModGameTests {
 
     @GameTest(template = "catapult_pad")
     public static void flameTrapCannotHurtFullSetWearer(GameTestHelper helper) {
+        // Trap immunity is opt-in (off by default): enable it for this test, restore after.
+        boolean immunityWas = Config.GHILLIE_TRAP_IMMUNITY.get();
+        Config.GHILLIE_TRAP_IMMUNITY.set(true);
         FlameTrapEntity trap = helper.spawn(ModEntities.FLAME_TRAP.get(), CATAPULT_POS);
         trap.setSettingValue(2, 3.0);
         Pig pig = spawnPigOnPad(helper);
@@ -472,6 +475,7 @@ public final class ModGameTests {
                     helper.assertTrue(wearer.getRemainingFireTicks() <= 0,
                             "Full-set wearer should not be set on fire by the trap");
                 })
+                .thenExecute(() -> Config.GHILLIE_TRAP_IMMUNITY.set(immunityWas))
                 .thenSucceed();
     }
 

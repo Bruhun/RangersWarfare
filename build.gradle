@@ -34,6 +34,16 @@ sourceSets.main.resources {
     exclude("assets/rangerswarfare/textures/item/cone_hat.png")
 }
 
+// Dev-only code (e.g. the recording HUD-hide key). It is loaded as part of the mod in
+// runClient and the other runs, but never packed into the release jar: the jar task only
+// takes sourceSets.main. See the "dev" entries in the neoForge block below.
+sourceSets {
+    dev {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
     maven {
@@ -63,6 +73,9 @@ neoForge {
 
     // This line is optional. Access Transformers are automatically detected
     accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+
+    // Gives the dev source set Minecraft/NeoForge on its classpath.
+    addModdingDependenciesTo sourceSets.dev
 
     // Default run configurations.
     // These can be tweaked, removed, or duplicated as needed.
@@ -130,6 +143,7 @@ neoForge {
         // multi mod projects should define one per mod
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.dev) // dev runs only, not in the jar
         }
     }
 }

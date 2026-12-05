@@ -157,8 +157,18 @@ public class Config {
 
     public static final ModConfigSpec.IntValue GHILLIE_FULL_SET_PIECES =
             BUILDER
-                    .comment("Ghillie pieces worn for the full set bonus: trap damage immunity, hidden nametag, silenced footsteps/fall/swim and translucency. default = 4")
+                    .comment("Ghillie pieces worn for the full set bonus: speed boost, hidden nametag, silenced footsteps/fall/swim, translucency (and trap damage immunity if enabled). default = 4")
                     .defineInRange("ghillieFullSetPieces", 4, 1, 4);
+
+    public static final ModConfigSpec.IntValue GHILLIE_SPEED_BOOST =
+            BUILDER
+                    .comment("Speed boost given to player when full set pieces is achieved . default = (%)15")
+                    .defineInRange("ghillieSpeedBoost", 15, 0, 100);
+
+    public static final ModConfigSpec.BooleanValue GHILLIE_TRAP_IMMUNITY =
+            BUILDER
+                    .comment("Full ghillie set makes the wearer immune to trap damage (flame, tesla, bear trap). default = false")
+                    .define("ghillieTrapImmunity", false);
 
     public static final ModConfigSpec.DoubleValue GHILLIE_TRANSLUCENCY =
             BUILDER

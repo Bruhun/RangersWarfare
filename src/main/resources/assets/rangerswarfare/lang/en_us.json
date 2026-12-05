@@ -48,5 +48,7 @@
   "target_mode.rangerswarfare.all_except_friendlies": "All Except Owner / Team",
   "target_mode.rangerswarfare.passive_mobs_only": "Passive Mobs Only",
 
-  "gui.rangerswarfare.trap_config.remove": "Pick Up Trap"
+  "gui.rangerswarfare.trap_config.remove": "Pick Up Trap",
+
+  "tooltip.rangerswarfare.ghillie_speed": "<%s> +%s%% movement speed, paused while hurt"
 }
