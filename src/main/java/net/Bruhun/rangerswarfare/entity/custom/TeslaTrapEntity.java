@@ -141,7 +141,7 @@ public class TeslaTrapEntity extends AbstractTrapEntity {
     }
 
     private void zap(LivingEntity target) {
-        if (GhillieSet.isFullSet(target)) {
+        if (GhillieSet.isTrapImmune(target)) {
             return;
         }
         target.hurt(this.level().damageSources().source(ModDamageTypes.TRAP, this), (float) getDamage());

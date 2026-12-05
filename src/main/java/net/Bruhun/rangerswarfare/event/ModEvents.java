@@ -11,6 +11,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -19,6 +22,7 @@ import net.neoforged.neoforge.event.PlayLevelSoundEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = RangersWarfare.MODID, bus = EventBusSubscriber.Bus.GAME)
 public class ModEvents {
@@ -66,12 +70,12 @@ public class ModEvents {
     }
 
     @SubscribeEvent
-    // Full ghillie set: ignore trap damage (flame burns, tesla zaps, bear snaps).
+    // Full ghillie set + ghillieTrapImmunity config: ignore trap damage (flame burns, tesla zaps, bear snaps).
     public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
         if (!event.isCanceled()
                 && event.getEntity() instanceof Player player
                 && event.getSource().is(ModTags.DamageTypeTags.TRAP_DAMAGE)
-                && GhillieSet.isFullSet(player)) {
+                && GhillieSet.isTrapImmune(player)) {
             event.setCanceled(true);
         }
     }
@@ -82,6 +86,34 @@ public class ModEvents {
     public static void onPlayLevelSoundAtEntity(PlayLevelSoundEvent.AtEntity event) {
         if (GhillieSet.shouldSilenceSound(event.getEntity(), event.getSound())) {
             event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    // Full ghillie set: hidden move speed bonus (config, default +15%), paused while hurt.
+    // Server-side only: attribute modifiers are synced to the client automatically.
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide()) {
+            return;
+        }
+        AttributeInstance speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
+        if (speed == null) {
+            return;
+        }
+        AttributeModifier current = speed.getModifier(GhillieSet.SPEED_MODIFIER_ID);
+        boolean shouldHave = GhillieSet.isFullSet(player) && player.hurtTime == 0;
+        if (!shouldHave) {
+            if (current != null) {
+                speed.removeModifier(GhillieSet.SPEED_MODIFIER_ID);
+            }
+            return;
+        }
+        AttributeModifier wanted = GhillieSet.speedModifier();
+        // Also re-applies when the config value changes while the set is worn.
+        if (current == null || current.amount() != wanted.amount()) {
+            speed.removeModifier(GhillieSet.SPEED_MODIFIER_ID);
+            speed.addTransientModifier(wanted);
         }
     }
 }

@@ -26,6 +26,9 @@ out/
 bin/
 !**/src/**/bin/
 
+### OpenIDE ###
+.openidea/
+
 ### VS Code ###
 .vscode/
 

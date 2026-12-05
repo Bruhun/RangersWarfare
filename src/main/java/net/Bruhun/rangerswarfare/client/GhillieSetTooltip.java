@@ -7,6 +7,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 
@@ -39,11 +40,18 @@ public record GhillieSetTooltip(List<Component> lines) implements TooltipCompone
 
         return new GhillieSetTooltip(List.of(
                 line("<" + stealthPieces + "> You won't alert traps", stealth),
-                line("<" + fullSetPieces + "> Your actions are silent and you won't take damage from traps", fullSet)));
+                line("<" + fullSetPieces + "> Your actions are silent"
+                        + (Config.GHILLIE_TRAP_IMMUNITY.get() ? " and you won't take damage from traps" : ""), fullSet),
+                line(Component.translatable("tooltip.rangerswarfare.ghillie_speed",
+                        fullSetPieces, Config.GHILLIE_SPEED_BOOST.get()), fullSet)));
     }
 
     private static Component line(String text, boolean active) {
-        return Component.literal(text).withColor(active ? ACTIVE_COLOR : INACTIVE_COLOR);
+        return line(Component.literal(text), active);
+    }
+
+    private static Component line(MutableComponent text, boolean active) {
+        return text.withColor(active ? ACTIVE_COLOR : INACTIVE_COLOR);
     }
 
     /** Client-side renderer: draws each line scaled down. */

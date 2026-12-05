@@ -124,14 +124,14 @@ public class FlameTrapEntity extends AbstractTrapEntity {
 
     private void burnTargetsInRange() {
         // Collateral damage while already active: stealthy (2-piece) wearers walking into
-        // the flames do get burned; full-set wearers are skipped and also immune via the
-        // trap damage tag in ModEvents.
+        // the flames do get burned; full-set wearers are only skipped when the
+        // ghillieTrapImmunity config is on (also enforced via the trap damage tag in ModEvents).
         burnTargets(findTargetsInRange(getDistance(), true));
     }
 
     private void burnTargets(List<LivingEntity> targets) {
         targets.forEach(target -> {
-            if (GhillieSet.isFullSet(target)) {
+            if (GhillieSet.isTrapImmune(target)) {
                 return;
             }
             target.hurt(this.level().damageSources().source(ModDamageTypes.TRAP, this), (float) getDamage());
